@@ -38,14 +38,47 @@
     return (instrument && window.INSTRUMENTS && window.INSTRUMENTS[instrument]) || "concert";
   }
 
-  /* If a recording is missing (the public site ships without audio), swap the
-     dead player for a friendly note, with a streaming link when one exists. */
+  /* If a recording is missing (the public site ships without audio):
+     1. retry once from the class audio server, when it is configured and
+        this device has been unlocked with the class password;
+     2. otherwise swap the dead player for a friendly note with an unlock
+        button and a streaming link. */
   function guardAudio(au, alsoHide, link) {
+    var localSrc = au.getAttribute("src");
     au.addEventListener("error", function () {
+      if (!au.dataset.triedRemote) {
+        var remote = window.Store.remoteAudioUrl(localSrc);
+        if (remote) {
+          au.dataset.triedRemote = "1";
+          au.src = remote;
+          au.load();
+          return;
+        }
+      }
       var p = document.createElement("p");
       p.className = "audio-missing";
+      var unlocked = !!window.Store.getAudioKey();
+      p.textContent = unlocked && au.dataset.triedRemote
+        ? "This recording did not load. Check the class password. "
+        : "This recording is not included in this online copy. ";
+      if (window.AUDIO_REMOTE) {
+        var u = document.createElement("a");
+        u.className = "audio-link";
+        u.href = "#";
+        u.textContent = unlocked ? "Re-enter class password" : "Unlock class audio";
+        u.addEventListener("click", function (e) {
+          e.preventDefault();
+          var k = window.prompt("Enter the class audio password (ask your teacher):",
+                                window.Store.getAudioKey());
+          if (k !== null && k.trim()) {
+            window.Store.setAudioKey(k);
+            window.location.reload();
+          }
+        });
+        p.appendChild(u);
+        p.appendChild(document.createTextNode(" "));
+      }
       if (link) {
-        p.textContent = "This recording is not included in this online copy. ";
         var a = document.createElement("a");
         a.className = "audio-link";
         a.href = link;
@@ -53,8 +86,9 @@
         a.rel = "noopener";
         a.textContent = "Listen on YouTube";
         p.appendChild(a);
-      } else {
-        p.textContent = "This recording is not included in this online copy. Use the app on the school computers to hear it.";
+      }
+      if (!window.AUDIO_REMOTE && !link) {
+        p.textContent += "Use the app on the school computers to hear it.";
       }
       au.replaceWith(p);
       if (alsoHide) alsoHide.hidden = true;

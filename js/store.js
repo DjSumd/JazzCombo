@@ -66,6 +66,26 @@ window.Store = (function () {
     dump: function () {
       return load();
     },
+    /* The class audio password, entered once per device. */
+    getAudioKey: function () {
+      return load().audioKey || "";
+    },
+    setAudioKey: function (k) {
+      var s = load();
+      s.audioKey = (k || "").trim();
+      save(s);
+    },
+    /* Remote address for an audio file when the class audio server is
+       configured (window.AUDIO_REMOTE) and this device is unlocked.
+       Returns null otherwise. */
+    remoteAudioUrl: function (src) {
+      var base = window.AUDIO_REMOTE;
+      var k = load().audioKey || "";
+      if (!base || !k || !src) return null;
+      var name = String(src).split("/").pop().split("?")[0];
+      return base.replace(/\/+$/, "") + "/" + encodeURIComponent(name) +
+             "?k=" + encodeURIComponent(k);
+    },
     setNote: function (tuneId, note) {
       var s = load();
       s.tunes = s.tunes || {};

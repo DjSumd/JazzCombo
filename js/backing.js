@@ -289,6 +289,17 @@ window.Backing = (function () {
       timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
     });
     audio.addEventListener("error", function () {
+      /* Try the class audio server once per track before giving up. */
+      if (!audio.dataset.triedRemote && current >= 0) {
+        var remote = window.Store && window.Store.remoteAudioUrl(tracks[current].file);
+        if (remote) {
+          audio.dataset.triedRemote = "1";
+          audio.src = remote;
+          audio.load();
+          audio.play().catch(function () {});
+          return;
+        }
+      }
       playBtn.innerHTML = PLAY;
       timeEl.textContent = "Not included in this online copy";
     });
@@ -313,6 +324,7 @@ window.Backing = (function () {
     if (i === current) { if (autoplay) toggle(); return; }
     current = i;
     trackEls.forEach(function (b, j) { b.classList.toggle("is-active", j === i); });
+    delete audio.dataset.triedRemote;
     audio.src = tracks[i].file;
     seek.value = 0;
     timeEl.textContent = "0:00 / 0:00";
