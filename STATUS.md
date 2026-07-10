@@ -111,8 +111,10 @@ at v=16 / SCORE_V=7.
   = user's one-time GitHub Desktop + Pages setup.
 
 ## Outstanding / next up
-1. USER: one-time GitHub setup per PUBLISHING.md (account, GitHub Desktop,
-   publish repo, enable Pages), then tools/Publish.bat publishes anything.
+1. PUBLISHED (2026-07-10): live at https://djsumd.github.io/JazzCombo/
+   (repo github.com/DjSumd/JazzCombo, public, audio excluded, credentials
+   cached in Windows credential manager). tools/Publish.bat now publishes
+   any change with one double-click.
 2. Optional: kit --words flag calling the Claude API to auto-draft tune
    text; convert the Ray Brown .wav to mp3 (no ffmpeg on this machine).
 3. User to eyeball on a wide screen: side photos, lesson panels, new
