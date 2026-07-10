@@ -94,20 +94,30 @@ at v=16 / SCORE_V=7.
   10 bass lines, playalong + 2 backing + 8 listening. Words written
   (facts, shed, caption, 8 guidance paragraphs, 10 bass descs, 8 sigs).
 
+- STUDENT BUILD (2026-07-10): speed control (0.5/0.75/0.9/1x, pitch kept)
+  on every listen/playalong player (js/abloop.js) and the backing track;
+  METRONOME (Web Audio lookahead scheduler, tap tempo, seeded from tune
+  tempo) and tonic DRONE (parsed from tune key) in the backing bar tools;
+  score render CACHE (instant tab flips) + ZOOM toggle for dense scores +
+  PRINT button per score (js/scores.js addControls); teacher NOTICE
+  (window.NOTICE in data.js) on the setlist; "Download all my notes"
+  export (Store.dump); Cormorant Garamond self-hosted variable woff2
+  ENABLED in tokens.css; PWA: manifest.json + icons (assets/icons, C2 on
+  charcoal) + sw.js (stale-while-revalidate, audio network-only, registers
+  on https only); orphaned AL audio deleted (~77MB); GIT INITIALISED with
+  first commit (audio excluded); tools/New Tune.bat (folder template +
+  checklist), Add Tune.bat opens data.js + app after success,
+  tools/Publish.bat (one-click commit+push once remote set), PUBLISHING.md
+  = user's one-time GitHub Desktop + Pages setup.
+
 ## Outstanding / next up
-1. Publish to GitHub Pages: `git init`, first commit, create repo, enable
-   Pages. Audio stays out via `.gitignore`; the fallback notes cover the
-   public copy. Decide later whether to host audio somewhere school-only.
-2. Self-host Cormorant Garamond: add `assets/fonts/CormorantGaramond.woff2`
-   and re-enable the commented `@font-face` in `css/tokens.css`.
-3. Metronome + tap tempo, tonic drone (planned from the start).
-4. Optional: cache rendered score SVGs per id so tab-hopping is instant on
-   phones; PWA/service worker for offline.
-5. Unused audio still on disk (~81 MB: ahmad-jamal, jimmy-smith,
-   louis-prima-keely-smith, take-2, rec-1/3/5/6). Not referenced by the app;
-   delete when convenient (originals are on the Desktop).
-6. User to eyeball on a wide screen: side photos, Piano tab grand-staff
-   spacing, lesson panels.
+1. USER: one-time GitHub setup per PUBLISHING.md (account, GitHub Desktop,
+   publish repo, enable Pages), then tools/Publish.bat publishes anything.
+2. Optional: kit --words flag calling the Claude API to auto-draft tune
+   text; convert the Ray Brown .wav to mp3 (no ffmpeg on this machine).
+3. User to eyeball on a wide screen: side photos, lesson panels, new
+   practice tools drawer, and test record + speed + metronome on a phone
+   once published.
 
 ## Gotchas (for whoever continues)
 - The local python dev server intermittently resets on large score files

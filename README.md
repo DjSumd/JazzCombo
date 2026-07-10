@@ -28,11 +28,17 @@ works from the file.)
   significance and a box for your own impressions.
 - **Full lessons**: every tab carries a comprehensive lesson on its subject,
   collapsed until you want it.
-- **A to B looping** on every recording, for drilling a phrase or transcribing.
+- **A to B looping and speed control** on every recording: loop a lick and
+  slow it down without changing pitch, for drilling and transcribing.
+- **Metronome, tap tempo and a tonic drone** in the practice tools, tuned
+  to each tune's tempo and key.
 - **Backing tracks** in a player that keeps playing while you browse, with
   practice tools: section looping and record-yourself with playback and save.
 - **Notes everywhere**: per tune, per tab and per recording, saved on your
-  device.
+  device, with a one-click download of everything you have written.
+- **Zoom and Print** on every score, a weekly teacher notice on the
+  setlist, and an installable home-screen app that works offline once
+  published (audio stays online).
 
 ## Add a tune
 
@@ -57,12 +63,10 @@ Local CSS/JS are referenced with `?v=N` in `index.html`. If a change does not
 show after a reload, bump every `?v=N` to `?v=N+1`, and `SCORE_V` in
 `js/scores.js` if score files changed.
 
-## Still planned
+## Publishing
 
-- Metronome with tap tempo, and a tonic drone for intonation
-- Self-hosted Cormorant Garamond display font (a copy belongs at
-  `assets/fonts/CormorantGaramond.woff2`; a serif fallback is used until then)
-- Publishing to GitHub Pages (the `.gitignore` keeps all audio out of the
-  public repo; the app shows a friendly note wherever a recording is missing)
+The folder is a git repository. One-time setup lives in `PUBLISHING.md`;
+after that, `tools\Publish.bat` puts every change on the web with one
+double-click. Audio stays out of the public repo (see `.gitignore`).
 
 Australian English throughout, no em-dashes in the interface.
