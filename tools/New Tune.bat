@@ -1,0 +1,32 @@
+@echo off
+setlocal
+rem Creates a ready-to-fill tune folder on the Desktop under Tunes\.
+echo.
+set /p NAME=  Tune name (as students should see it):
+if "%NAME%"=="" goto :eof
+set "DEST=%USERPROFILE%\Desktop\Tunes\%NAME%"
+mkdir "%DEST%\Melody" "%DEST%\Solos" "%DEST%\Sample Solos" "%DEST%\Study" "%DEST%\Piano Comping" "%DEST%\Bass Lines" "%DEST%\Audio" 2>nul
+(
+echo WHAT GOES WHERE  -  all MusicXML in CONCERT pitch unless noted
+echo ==========================================================
+echo Melody\        Melody.musicxml  ^(the plain head, with chords^)
+echo                plus any artist statements, named by artist
+echo Solos\         solo transcriptions, one file per artist
+echo Sample Solos\  from Solo Developer, already in each
+echo                instrument's own key ^(names can stay as exported^)
+echo Study\         chords / guidetones / chordscales / keycentres
+echo                from the Lead Sheet Analyser; any extra sheet
+echo                becomes an extra Theory chip
+echo Piano Comping\ exports from the comping app
+echo Bass Lines\    exports from the walking bass app
+echo Audio\         backing-1.mp3 etc = backing tracks
+echo                playalong.mp3 = pinned above melody and solos
+echo                everything else = Listen tab, named by artist
+echo.
+echo THEN: drag this whole folder onto tools\Add Tune.bat
+echo After it runs, ask Claude to write the words, or edit the
+echo EDIT ME fields in js\data.js yourself.
+) > "%DEST%\CHECKLIST.txt"
+echo.
+echo  Created %DEST%
+start "" "%DEST%"

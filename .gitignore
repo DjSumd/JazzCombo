@@ -1,0 +1,8 @@
+# All audio is kept out of the public repo by default.
+# The listening examples and play-alongs are commercial recordings
+# (copyright on a public site) and large (~270 MB in this folder).
+# The app shows a friendly note wherever a recording is missing, so the
+# published site still works without them. To publish audio anyway, remove
+# the line below and consider the copyright implications first, or host the
+# files somewhere school-restricted and point js/data.js at those links.
+audio/*

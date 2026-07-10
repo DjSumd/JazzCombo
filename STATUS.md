@@ -1,0 +1,125 @@
+# Combo 2 Practice Companion - status and handoff
+
+Living checklist so any new session (or you) can pick up where we left off.
+Last updated: 2026-07-02.
+
+## How to resume
+- Everything lives in `C:\Users\dijon\combo`. Nothing is lost between chats.
+- Start a new chat and say "continue the Combo 2 practice app". The assistant
+  has a persistent memory note for this project and will read the code.
+- To see it: double-click `index.html`, or run the local preview (port 8780,
+  config in `.claude/launch.json`).
+- Content lives in `js/data.js` (tunes, labels, listening, backing) and
+  `js/lessons.js` (the full lesson text per tab). Scores live in
+  `js/scores/autumn-leaves/` as wrapped `.js`.
+
+## Note on caching
+Local CSS/JS use `?v=N` in `index.html` for cache-busting; score files use
+`SCORE_V` in `js/scores.js`. If a change does not show after reload, bump
+every `?v=N` to `?v=N+1` (and `SCORE_V` if score files changed). Currently
+at v=16 / SCORE_V=7.
+
+## Done
+- Scaffold: setlist + tune view, name + per-tune worked/notes (localStorage).
+- Sheet music: vendored OpenSheetMusicDisplay renders MusicXML wrapped as JS
+  (works from a double-clicked file). Instrument picker drives transposition
+  (Trumpet/Clarinet=Bb, Alto=Eb, Trombone/Bass=bass clef, Piano=concert).
+- Tabs: Melody (plain + Miles's statement), Solos (sample + Cannonball +
+  Miles), Theory (chords/guide tones/chord scales/key centres), Piano
+  (8 graded comping voicing levels, concert), Bass (10 graded walking bass
+  variants, bass clef: roots, 2 feel, chromatic-approach two feel,
+  embellished two feel, chord tone walking, diatonic scales, chromatic
+  approach, bebop walk, embellished swing, bossa nova; each chip has its own
+  explanation, wrapped as bass-1..bass-10 from Desktop\Bass Lines), Listen
+  (15 recordings with artist-significance paragraphs).
+- Full lessons: `js/lessons.js` holds 9 university-level lessons (melody,
+  solos, chords, guidetones, chordscales, keycentres, piano, bass, listen),
+  shown in a collapsible panel under each tab's short guidance. Theory swaps
+  lesson per concept chip.
+- Play-along: the Somethin' Else recording appears above the Miles melody,
+  Miles solo and Cannonball solo scores, with its own A to B loop.
+- A to B looping: reusable `js/abloop.js`, attached to all 15 listening
+  recordings and the play-alongs; also in the backing bar's practice tools.
+  Loop check runs on a 40 ms timer while playing for tight loop points.
+- Record yourself: in the backing bar practice tools. Mic captured with
+  echoCancellation/noiseSuppression/autoGainControl OFF (they erased the
+  backing and distorted instruments). Students play through speakers, not
+  headphones. Playback + Save (download) + Delete. Needs https or localhost,
+  so it is disabled from a double-clicked file (a note explains this).
+- Backing tracks: persistent bottom bar, 2 tracks, whole-track loop, and the
+  practice tools drawer (A to B + record) with student-facing explanations.
+- Notes: per tune, per tab, per recording (Store.getKeyedNote/setKeyedNote).
+- Engraving rules (applied via `tools/engrave.py`, music21): straight
+  quavers beam in fours per half-bar with the rest exception (rest on 1 or 3
+  gives rest, lone quaver, beamed pair); tuplets keep per-beat beaming; stems
+  by position with beam-majority override. Recorded in the assistant's
+  leadsheet-notation-rules memory.
+- 4-bar systems everywhere (5 with anacrusis), adaptive engraving widths
+  760/1500/2200 then responsive SVG scaling. Piano grand-staff files had
+  page breaks converted to system breaks so 4-bar holds.
+- Corrected Miles solos in ALL FOUR transpositions. Concert was derived from
+  the corrected Bass MuseScore file (up an octave, treble clef, normalised).
+- Missing-audio fallback: if a recording 404s (the public site ships without
+  audio), players swap to a friendly note; backing bar shows a short message.
+- `.gitignore` excludes `audio/*` (all formats, including the .m4a).
+- Side-panel jazz photos on wide screens; tempo shown as a range (70 to 200).
+- Dead files removed (old melody.js/miles.js/cannonball.js and the unused
+  scores.melody config).
+- MULTI-TUNE (2026-07-05): app fully generalised, a tune is pure data.
+  window.INSTRUMENTS is global (instrument -> concert/bb/eb/bass);
+  tune.playalong holds the play-along recording (was hardcoded in app.js);
+  scores.melody[] and scores.solos[] are declarative (id prefixes get the
+  reader's transposition appended; playalong: true pins the recording);
+  scores.samples maps instrument -> exact score id; tabs render only for
+  content the tune has, first available tab opens. hasAnacrusis also
+  detects a full first bar of leading rests (>= 1 beat) then pickup notes,
+  in both scores.js and the kit.
+- TUNE KIT: tools/add_tune.py + tools/Add Tune.bat + tools/ADDING-A-TUNE.md.
+  Drag a folder (melody/ solos/ samples/ study/ piano/ bass/ audio/) onto
+  the bat: transposes concert sources to all four readings, applies
+  tools/engrave.py rules, 4-bar relayout (5 with pickup), wraps everything,
+  copies audio with slug prefix, appends an EDIT ME tune block to data.js,
+  bumps SCORE_V and ?v=N. Tested end to end with a synthetic tune
+  (verified tabs/transposition/playalong/pickup layout) then removed.
+  Kit hardened while onboarding WORK SONG (2026-07-07): --replace / y-prompt
+  rebuilds an existing tune (removes its data block, scores, audio); friendly
+  folder names accepted (Piano Comping/Bass Lines/Sample Solos/Theory etc.);
+  sample instruments read from generator file names (Developed_Solo_* ->
+  instrument, electric bass -> Bass); chip labels prefer meaningful file
+  names, fall back to movement-title inside machine-named exports; Level 10
+  sorts after 9; chordscales no longer swallowed by the chords prefix;
+  study/melody.musicxml skipped (collides with the real melody).
+- WORK SONG added via the kit from Desktop\Work Song: melody, 2 solos
+  (Cannonball/Nat Adderley), 6 sample solos, 4 study types, 8 piano levels,
+  10 bass lines, playalong + 2 backing + 8 listening. Words written
+  (facts, shed, caption, 8 guidance paragraphs, 10 bass descs, 8 sigs).
+
+## Outstanding / next up
+1. Publish to GitHub Pages: `git init`, first commit, create repo, enable
+   Pages. Audio stays out via `.gitignore`; the fallback notes cover the
+   public copy. Decide later whether to host audio somewhere school-only.
+2. Self-host Cormorant Garamond: add `assets/fonts/CormorantGaramond.woff2`
+   and re-enable the commented `@font-face` in `css/tokens.css`.
+3. Metronome + tap tempo, tonic drone (planned from the start).
+4. Optional: cache rendered score SVGs per id so tab-hopping is instant on
+   phones; PWA/service worker for offline.
+5. Unused audio still on disk (~81 MB: ahmad-jamal, jimmy-smith,
+   louis-prima-keely-smith, take-2, rec-1/3/5/6). Not referenced by the app;
+   delete when convenient (originals are on the Desktop).
+6. User to eyeball on a wide screen: side photos, Piano tab grand-staff
+   spacing, lesson panels.
+
+## Gotchas (for whoever continues)
+- The local python dev server intermittently resets on large score files
+  (ERR_CONNECTION_RESET on ~145 KB piano-8.js); restart the server. Not a
+  problem on GitHub Pages or file://.
+- The preview screenshot tool wedges in some sessions; verify via DOM eval.
+- Recording needs a secure context; test the mic path on the published site.
+- Adding a new score: wrap the MusicXML into a `.js` that sets
+  `window.SCORES["<tune>"]["<id>"]`, 4-bar `<print new-system>` breaks
+  (no page breaks: the app ignores them and systems merge), reference the id
+  in `js/data.js`, bump SCORE_V.
+- Engraving normaliser lives in the project at `tools/engrave.py` (music21).
+  Import `normalise` from it when wrapping new scores: it rebeams straight
+  quavers in fours per half-bar with the rest exception, and sets stems by
+  position with beam-majority override.

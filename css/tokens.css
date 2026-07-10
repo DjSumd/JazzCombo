@@ -1,0 +1,62 @@
+/* Design tokens for the Combo 2 Practice Companion.
+   Change a value here and it updates everywhere. */
+
+/* Cormorant Garamond, self-hosted variable font (weights 400 to 700). */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/CormorantGaramond.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* Palette: charcoal base, oxblood + brass accents, brighter for energy */
+  --bg:          #141219;
+  --bg-2:        #1b1922;
+  --surface:     #221f2b;
+  --surface-2:   #2b2736;
+  --surface-3:   #352f42;
+  --line:        #393347;
+
+  --oxblood:     #c1364f;
+  --oxblood-2:   #e0506b;
+  --brass:       #e7b34e;
+  --brass-2:     #f4cd80;
+
+  --ink:         #f5f1ea;
+  --ink-dim:     #b8b0c2;
+  --ink-faint:   #837b91;
+
+  /* Accent gradients for primary actions */
+  --grad-brass:  linear-gradient(135deg, #f4cd80, #e09a3a);
+  --grad-ox:     linear-gradient(135deg, #e0506b, #a3263d);
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Fluid type scale */
+  --t-0: 1rem;
+  --t-1: 1.15rem;
+  --t-2: 1.4rem;
+  --t-3: clamp(1.6rem, 5vw, 2rem);
+  --t-4: clamp(2.4rem, 9vw, 3.6rem);
+
+  /* Spacing */
+  --s-1: 0.4rem;
+  --s-2: 0.7rem;
+  --s-3: 1rem;
+  --s-4: 1.5rem;
+  --s-5: 2.25rem;
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+
+  --maxw: 48rem;
+  --bar-h: 84px; /* backing-track bar height */
+}
