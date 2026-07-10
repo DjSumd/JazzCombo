@@ -27,7 +27,7 @@
 /* The class audio server (Cloudflare Worker in tools/cloudflare). When set,
    the published site can play the full recordings after a student enters
    the class password once. Empty "" disables it. */
-window.AUDIO_REMOTE = "";
+window.AUDIO_REMOTE = "https://combo2-audio.djsumd.workers.dev";
 
 /* The teacher's notice, shown at the top of the setlist page.
    Change it weekly; empty text ("") hides it. */
