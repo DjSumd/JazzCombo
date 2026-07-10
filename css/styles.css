@@ -356,6 +356,17 @@ main { flex: 1; padding-block: var(--s-4); padding-bottom: calc(var(--bar-h) + v
   font-size: 0.82rem;
   font-style: italic;
 }
+.audio-missing .audio-link {
+  display: inline-block;
+  font-style: normal;
+  font-weight: 700;
+  color: #1a1620;
+  background: var(--grad-brass);
+  border-radius: var(--r-pill);
+  padding: 0.25rem 0.8rem;
+  margin-left: var(--s-1);
+  text-decoration: none;
+}
 
 /* Play-along recording pinned above a score. */
 .score-audio {

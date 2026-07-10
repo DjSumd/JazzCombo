@@ -311,6 +311,10 @@ def main():
                 listening_entries.append((rel, title_case(stem)))
             made.append("audio  " + dest_name)
 
+    def yt_link(label):
+        q = re.sub(r"[^a-zA-Z0-9 ]", "", label + " " + title).lower().split()
+        return "https://www.youtube.com/results?search_query=" + "+".join(q)
+
     # ---- melody: Melody.musicxml is the plain head, others are statements --
     melody_dir = find_dir(src, "melody", "melodies")
     for name in list_xml(melody_dir):
@@ -499,7 +503,8 @@ def main():
     L.append("    /* EDIT ME: for each recording, write sig = why the artist matters. */")
     L.append("    listening: [")
     for rel, lab in listening_entries:
-        L.append("      { file: %s, label: %s, sig: \"\" }," % (js_str(rel), js_str(lab)))
+        L.append("      { file: %s,\n        link: %s, label: %s, sig: \"\" },"
+                 % (js_str(rel), js_str(yt_link(lab)), js_str(lab)))
     if listening_entries:
         L[-1] = L[-1].rstrip(",")
     L.append("    ]")

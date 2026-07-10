@@ -39,12 +39,23 @@
   }
 
   /* If a recording is missing (the public site ships without audio), swap the
-     dead player for a friendly note instead of a broken control. */
-  function guardAudio(au, alsoHide) {
+     dead player for a friendly note, with a streaming link when one exists. */
+  function guardAudio(au, alsoHide, link) {
     au.addEventListener("error", function () {
       var p = document.createElement("p");
       p.className = "audio-missing";
-      p.textContent = "This recording is not included in this online copy. Use the app on the school computers to hear it.";
+      if (link) {
+        p.textContent = "This recording is not included in this online copy. ";
+        var a = document.createElement("a");
+        a.className = "audio-link";
+        a.href = link;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "Listen on YouTube";
+        p.appendChild(a);
+      } else {
+        p.textContent = "This recording is not included in this online copy. Use the app on the school computers to hear it.";
+      }
       au.replaceWith(p);
       if (alsoHide) alsoHide.hidden = true;
     });
@@ -328,7 +339,7 @@
       var au = audioSlot.querySelector("audio");
       var slot = audioSlot.querySelector("[data-ab]");
       if (au && slot && window.ABLoop) slot.appendChild(window.ABLoop.attach(au));
-      if (au) guardAudio(au, slot);
+      if (au) guardAudio(au, slot, item.audio && item.audio.link);
     }
 
     function show(item, button) {
@@ -394,11 +405,11 @@
     }).join("");
     container.innerHTML = note + lessonHTML("listen") + tip + '<ul class="listen-list">' + items + "</ul>";
     /* Attach an A to B loop to each recording's player. */
-    container.querySelectorAll(".listen-item").forEach(function (li) {
+    container.querySelectorAll(".listen-item").forEach(function (li, i) {
       var au = li.querySelector(".listen-audio");
       var slot = li.querySelector("[data-ab]");
       if (au && slot && window.ABLoop) slot.appendChild(window.ABLoop.attach(au));
-      if (au) guardAudio(au, slot);
+      if (au) guardAudio(au, slot, (t.listening[i] || {}).link);
     });
     container.querySelectorAll("textarea[data-key]").forEach(function (ta) {
       ta.value = window.Store.getKeyedNote(ta.getAttribute("data-key"));
