@@ -14,10 +14,15 @@ Any time anything changes (a new tune, edited words), double-click
 `tools\Publish.bat`. It commits and pushes; the site updates in about
 a minute. The repository is github.com/DjSumd/JazzCombo.
 
-## Remember about audio
+## Audio
 
-The repository deliberately excludes `audio\` (commercial recordings,
-copyright, and size). On the public site every player shows a friendly
-"not included in this online copy" note. Students get full audio on a
-computer running the local copy, or you can host audio somewhere
-school-restricted later and point `js\data.js` at those links.
+The repository excludes `audio\` (commercial recordings, copyright, size).
+Online, the recordings stream from the class audio server instead
+(Cloudflare, see `tools\cloudflare\CLOUDFLARE.md`): students tap
+"Unlock class audio" on any recording and enter the class password once
+per device. Tell them the password in class; it is deliberately not
+written anywhere in this repository. Anyone without it still gets the
+YouTube links.
+
+After adding a tune, double-click `tools\Upload Audio.bat` to put its
+audio on the class server, then Publish as usual.

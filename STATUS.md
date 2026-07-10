@@ -115,7 +115,14 @@ at v=16 / SCORE_V=7.
    (repo github.com/DjSumd/JazzCombo, public, audio excluded, credentials
    cached in Windows credential manager). tools/Publish.bat now publishes
    any change with one double-click.
-2. Optional: kit --words flag calling the Claude API to auto-draft tune
+2. CLASS AUDIO SERVER LIVE (2026-07-10): Cloudflare R2 bucket combo2-audio
+   (28 files) + worker at https://combo2-audio.djsumd.workers.dev
+   (code in tools/cloudflare; CLASS_KEY secret = the class password, said
+   in class only, change with `npx wrangler secret put CLASS_KEY`).
+   window.AUDIO_REMOTE in data.js points at it; students unlock once per
+   device ("Unlock class audio"). Upload new audio with
+   tools/Upload Audio.bat. wrangler is OAuth-logged-in on this machine.
+3. Optional: kit --words flag calling the Claude API to auto-draft tune
    text; convert the Ray Brown .wav to mp3 (no ffmpeg on this machine).
 3. User to eyeball on a wide screen: side photos, lesson panels, new
    practice tools drawer, and test record + speed + metronome on a phone

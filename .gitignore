@@ -6,3 +6,5 @@
 # the line below and consider the copyright implications first, or host the
 # files somewhere school-restricted and point js/data.js at those links.
 audio/*
+.wrangler/
+tools/cloudflare/.wrangler/
