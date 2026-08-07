@@ -23,9 +23,12 @@ echo Audio\         backing-1.mp3 etc = backing tracks
 echo                playalong.mp3 = pinned above melody and solos
 echo                everything else = Listen tab, named by artist
 echo.
-echo THEN: drag this whole folder onto tools\Add Tune.bat
-echo After it runs, ask Claude to write the words, or edit the
-echo EDIT ME fields in js\data.js yourself.
+echo IMPORTANT: in MuseScore, turn Concert Pitch ON before exporting
+echo anything marked concert. Plain or compressed MusicXML both work.
+echo.
+echo THEN:  1. drag this whole folder onto tools\Add Tune.bat
+echo        2. fill in the words file it opens ^(or ask Claude^)
+echo        3. double-click tools\Finish Tune.bat to publish
 ) > "%DEST%\CHECKLIST.txt"
 echo.
 echo  Created %DEST%

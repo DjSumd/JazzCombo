@@ -5,6 +5,34 @@
   var app = document.getElementById("app");
   var nameButton = document.getElementById("name-button");
 
+  /* The teacher's words live in js/words/<id>.js (window.WORDS), safely
+     outside the machine-managed data.js. Fold them over each tune here.
+     Fields still containing EDIT ME are skipped so students never see a
+     half-written placeholder. */
+  (function mergeWords() {
+    function ok(v) { return v && String(v).indexOf("EDIT ME") === -1; }
+    (window.TUNES || []).forEach(function (t) {
+      var w = (window.WORDS || {})[t.id];
+      if (!w) return;
+      ["key", "tempo", "feel", "form", "shed", "listen"].forEach(function (k) {
+        if (ok(w[k])) t[k] = w[k];
+      });
+      if (t.playalong && ok(w.playalongCaption)) t.playalong.caption = w.playalongCaption;
+      if (w.guidance) {
+        t.guidance = t.guidance || {};
+        Object.keys(w.guidance).forEach(function (k) {
+          if (ok(w.guidance[k])) t.guidance[k] = w.guidance[k];
+        });
+      }
+      if (w.bass && t.scores && t.scores.bass) {
+        t.scores.bass.forEach(function (b) { if (ok(w.bass[b.id])) b.desc = w.bass[b.id]; });
+      }
+      if (w.sigs && t.listening) {
+        t.listening.forEach(function (li) { if (ok(w.sigs[li.file])) li.sig = w.sigs[li.file]; });
+      }
+    });
+  })();
+
   var PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 
   function tuneById(id) {
@@ -59,7 +87,7 @@
       p.className = "audio-missing";
       var unlocked = !!window.Store.getAudioKey();
       p.textContent = unlocked && au.dataset.triedRemote
-        ? "This recording did not load. Check the class password. "
+        ? "This recording did not load. Check the class password, or tell your teacher; the file may have moved. "
         : "This recording is not included in this online copy. ";
       if (window.AUDIO_REMOTE) {
         var u = document.createElement("a");
@@ -95,11 +123,22 @@
     });
   }
 
-  /* A collapsible full lesson for a subject. Content lives in js/lessons.js. */
-  function lessonHTML(key) {
+  /* A collapsible full lesson for a subject. The essays in js/lessons.js are
+     shared between tunes; the per-tune paragraphs (window.LESSON_NOTES) are
+     shown first under "On <tune>", so facts about a specific recording or
+     form never leak onto the wrong tune. */
+  function lessonHTML(key, t) {
     var L = window.LESSONS && window.LESSONS[key];
     if (!L) return "";
-    var body = (L.intro ? '<p class="lesson-intro">' + esc(L.intro) + "</p>" : "");
+    var body = "";
+    var notes = t && window.LESSON_NOTES && window.LESSON_NOTES[t.id] &&
+                window.LESSON_NOTES[t.id][key];
+    if (notes && notes.length) {
+      body += '<div class="lesson-tune"><h4>On ' + esc(t.title) + "</h4>";
+      notes.forEach(function (p) { body += "<p>" + esc(p) + "</p>"; });
+      body += "</div>";
+    }
+    body += (L.intro ? '<p class="lesson-intro">' + esc(L.intro) + "</p>" : "");
     L.sections.forEach(function (s) {
       body += "<h4>" + esc(s.h) + "</h4>";
       s.ps.forEach(function (p) { body += "<p>" + esc(p) + "</p>"; });
@@ -270,7 +309,7 @@
       '<section class="hero">' +
         "<h1>" + esc(t.title) + "</h1>" +
         '<div class="stats">' + stat("Key", t.key) + stat("Tempo", t.tempo + " bpm") + stat("Feel", t.feel) + stat("Form", t.form) + "</div>" +
-        '<div class="shed"><span class="tag">Shed</span><p>' + esc(t.shed) + "</p></div>" +
+        (t.shed ? '<div class="shed"><span class="tag">Shed</span><p>' + esc(t.shed) + "</p></div>" : "") +
       "</section>" +
       '<div class="inst-bar">' +
         '<div class="row-label"><span>Your instrument</span><span class="reading" id="reading"></span></div>' +
@@ -381,7 +420,7 @@
       if (cur) cur.classList.remove("is-active");
       if (button) button.classList.add("is-active");
       guideEl.textContent = item.guide || "";
-      lessonEl.innerHTML = lessonHTML(item.lesson);
+      lessonEl.innerHTML = lessonHTML(item.lesson, t);
       showAudio(item);
       window.Scores.show(t.id, item.id, stage, setStatus,
         { title: t.title, label: item.label });
@@ -437,7 +476,7 @@
         "</li>"
       );
     }).join("");
-    container.innerHTML = note + lessonHTML("listen") + tip + '<ul class="listen-list">' + items + "</ul>";
+    container.innerHTML = note + lessonHTML("listen", t) + tip + '<ul class="listen-list">' + items + "</ul>";
     /* Attach an A to B loop to each recording's player. */
     container.querySelectorAll(".listen-item").forEach(function (li, i) {
       var au = li.querySelector(".listen-audio");

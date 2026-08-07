@@ -1,10 +1,16 @@
-# All audio is kept out of the public repo by default.
-# The listening examples and play-alongs are commercial recordings
-# (copyright on a public site) and large (~270 MB in this folder).
-# The app shows a friendly note wherever a recording is missing, so the
-# published site still works without them. To publish audio anyway, remove
-# the line below and consider the copyright implications first, or host the
-# files somewhere school-restricted and point js/data.js at those links.
+# All audio is kept out of the public repo, PERMANENTLY.
+# The listening examples and play-alongs are commercial recordings:
+# publishing them in a public repository would be straightforward
+# copyright infringement. They are already hosted the right way, on the
+# class-password-protected audio server (see tools/cloudflare/), which
+# tools/Upload Audio.bat keeps up to date. Students without the password
+# get YouTube links. Do NOT remove the line below.
 audio/*
 .wrangler/
 tools/cloudflare/.wrangler/
+
+# Machine-local state for the tune kit (not content).
+tools/.uploaded.json
+tools/.last-tune
+tools/backups/
+tools/__pycache__/

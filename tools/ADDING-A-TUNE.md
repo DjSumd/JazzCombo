@@ -1,92 +1,111 @@
 # Adding a tune
 
-Adding a tune is three steps: lay out a folder, run the kit, write the words.
+Adding a tune is four steps, each one double-click:
 
-## 1. Lay out a folder
+1. **New Tune.bat** makes an empty folder to fill.
+2. **Add Tune.bat** turns the folder into scores, tabs and audio.
+3. **Write the words** in the tune's own words file (or ask Claude).
+4. **Finish Tune.bat** uploads the audio and publishes the site.
 
-Make a folder named after the tune (the name becomes the title), for example
-`Desktop\New Tunes\Blue Bossa\`. Inside it, use any of these subfolders.
-Every subfolder is optional; tabs only appear for content the tune has.
+The fastest path of all: start a Claude session in the combo folder and say
+"add Blue Bossa from Desktop\Tunes\Blue Bossa". It runs the whole pipeline,
+drafts the words in your voice for approval, and publishes.
+
+## 1. Lay out the folder
+
+`New Tune.bat` creates `Desktop\Tunes\<name>\` with these subfolders and a
+checklist inside. Every subfolder is optional; tabs only appear for content
+the tune has. Friendly names work ("Piano Comping", "Study", "Theory",
+"Sample Solos"...); a folder with an unrecognised name is reported, never
+silently ignored.
 
 ```
 Blue Bossa\
-  melody\
-    Melody.musicxml          the plain head, CONCERT pitch, with chord symbols
-    Dexter Gordon.musicxml   optional artist statements of the head, concert
-  solos\
-    Joe Henderson.musicxml   reference solo transcriptions, CONCERT pitch
-  samples\
-    Trumpet.musicxml         optional sample solo per instrument, already in
-    Alto Sax.musicxml        that instrument's own key (file name = instrument:
-    ...                      Trumpet, Alto Sax, Clarinet, Trombone, Piano, Bass)
-  study\
-    chords.musicxml          study aids from the lead sheet analyser,
-    guidetones.musicxml      CONCERT pitch (any missing type is skipped).
-    chordscales.musicxml     ANY other sheet you add here (for example
-    keycentres.musicxml      Arpeggios.musicxml) becomes an extra Theory
-    Arpeggios.musicxml       chip, labelled from its file name.
-  piano\
-    level1_....musicxml      comping exports (graded levels or style
-    ballad_evans_....musicxml  presets), used exactly as engraved; chip
-                             labels are read from inside the files
-  bass\
-    1- ... .musicxml         graded bass line exports, used exactly as
-    2- ... .musicxml         engraved, in file number order
-  audio\
-    backing-1.mp3            anything starting with "backing" = backing track
-    playalong.mp3            a file named "playalong" = the play-along shown
-                             above melody statements and reference solos
-    bill-evans.mp3           everything else = a Listen tab recording
+  Melody\        Melody.musicxml   the plain head, CONCERT pitch, with chords
+                 Dexter Gordon.musicxml   optional artist statements, concert
+  Solos\         Joe Henderson.musicxml   reference solos, CONCERT pitch
+  Sample Solos\  one per instrument, already in its own key; the generator
+                 apps' file names work unchanged
+  Study\         chords / guidetones / chordscales / keycentres from the
+                 Lead Sheet Analyser, CONCERT pitch. Any extra sheet
+                 (Arpeggios.musicxml) becomes an extra Theory chip.
+  Piano Comping\ comping exports, used exactly as engraved
+  Bass Lines\    graded bass exports, used exactly as engraved, number order
+  Audio\         backing-1.mp3   anything starting "backing" = backing track
+                 playalong.mp3   pinned above melody statements and solos
+                 bill-evans.mp3  everything else = a Listen tab recording
 ```
 
-What the kit does with each kind:
+Notes on the sources:
 
+- Plain and compressed MusicXML both work (.musicxml, .xml and MuseScore's
+  .mxl). A MuseScore/Sibelius project file (.mscz, .sib) does not; the kit
+  will tell you to export it as MusicXML.
+- CONCERT PITCH matters: in MuseScore make sure the Concert Pitch button is
+  ON before exporting anything marked concert above. The kit prints the key
+  it detected; if that key looks wrong, the export was probably transposed.
 - **melody, solos, study** are transposed to Concert, B flat, E flat and
-  bass clef, run through the engraving rules (beaming, stems, the rest
-  exception) and laid out 4 bars per system (5 when there is a pickup).
+  bass clef, engraved to the house rules and laid out 4 bars per system
+  (5 with a pickup). Odd keys are respelled automatically (no 8-sharp
+  signatures, no double sharps).
 - **piano, bass, samples** are used exactly as engraved, so make sure those
-  exports already have 4-bar systems and look right in MuseScore.
-- **audio** is copied into the app's audio folder with the tune's name
-  prefixed, so files never collide between tunes.
+  exports already look right in MuseScore.
+- **audio** is copied with the tune's name prefixed so files never collide.
 
 ## 2. Run the kit
 
-Drag the tune folder onto `tools\Add Tune.bat` (or double-click it and paste
-the path). It creates all the score files, copies the audio, appends the tune
-to `js\data.js` and bumps the cache versions. Read its summary for warnings.
+Drag the tune folder onto `Add Tune.bat` (or double-click it and paste the
+path). It checks every file FIRST and changes nothing if any file is
+unreadable, then creates the score files, copies the audio, adds the tune
+to `js\data.js`, creates the tune's words file, and opens both the words
+file and the app.
+
+Read its summary: it lists everything it made, anything it skipped, and the
+key and bar count it read from the music.
+
+Rerunning is safe: dragging the folder on again (answer `y` to Replace)
+rebuilds the scores and audio but NEVER touches your words, and it backs up
+the old data.js block to `tools\backups\` besides.
 
 ## 3. Write the words
 
-You can draft them yourself, or start a Claude session in the combo folder
-and say: "Write all the EDIT ME text for <tune> in js/data.js, matching the
-Autumn Leaves style." Read what it writes and adjust anything that does not
-sound like you; it is teaching text in your name.
+Your words live in `js\words\<tune-id>.js`, one small file per tune that
+the kit never deletes. Open it (Add Tune.bat opens it for you) and fill in
+every EDIT ME: the facts, the shed note, the play-along caption, one
+guidance paragraph per tab, and a sig paragraph per listening recording.
+Anything still saying EDIT ME is hidden from students, so a half-finished
+tune never shows placeholders.
 
-Either way, open `js\data.js` and search for `EDIT ME`. The fields are:
+Or let Claude draft it all: start a session in the combo folder and say
+"add-tune words for Blue Bossa". Read what it writes; it is teaching text
+in your name.
 
-- key, tempo, feel, form and the weekly shed note
-- the play-along caption
-- the guidance paragraph for each tab (empty text hides the box)
-- a short description for each bass variant
-- a sig paragraph for each listening recording (why the artist matters)
+The deep-dive lessons are shared between tunes, with an "On this tune"
+panel on top. Ask Claude to write that panel for the new tune (it is part
+of the add-tune skill), or copy the shape of an existing block at the
+bottom of `js\lessons.js`.
 
-Chip labels come from the file names; rename any that read oddly.
-Then double-click `index.html` and check every tab of the new tune.
+Chip labels come from file names; rename any that read oddly in
+`js\data.js`.
 
-## Notes
+## 4. Finish
 
-- Sources marked CONCERT must really be concert pitch; the kit makes the
-  transpositions. Registers default to up a major 2nd (B flat), up a major
-  6th (E flat) and down an octave in bass clef; if a part sits awkwardly for
-  an instrument, re-export that source an octave up or down and rerun.
-- Lessons (the collapsible deep-dives) are per subject, not per tune, so
-  every tune gets them automatically. A brand-new study type (for example
-  Arpeggios) has no deep lesson until one is added to `js\lessons.js` under
-  its key; the chip works fine without one, and Claude can write it.
-- Rerunning a tune (say, after adding a study folder or fixing a register):
-  just drag the folder onto the bat again and answer `y` when it asks to
-  replace. CAREFUL: replacing deletes the tune's block in `js\data.js`,
-  including any words you have written there, so copy those out first if
-  you want to keep them.
-- Audio stays out of the public repo (see `.gitignore`); the published site
-  shows a friendly note where a recording is missing.
+Double-click `Finish Tune.bat`. It uploads only the new audio to the class
+audio server, runs the safety checks (a typo or missing file blocks
+publishing instead of blanking the live site), publishes, and watches the
+live site until the update is actually being served.
+
+Then open https://djsumd.github.io/JazzCombo/ and click through the new
+tune's tabs once yourself.
+
+## If something goes wrong
+
+- The kit refuses to run and lists files: re-export those from the program
+  that made them, then rerun. Nothing was changed.
+- A register sits awkwardly (an alto part too high): re-export that source
+  an octave up or down, drag the folder onto Add Tune.bat again, answer
+  `y`. Your words survive.
+- Publishing refuses: read its list; each line says what to fix (usually
+  Upload Audio first, or an EDIT ME still visible in data.js).
+- Anything else: start a Claude session in the combo folder and describe
+  what happened.

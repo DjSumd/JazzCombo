@@ -1,23 +1,30 @@
 # Combo 2 Practice Companion - status and handoff
 
 Living checklist so any new session (or you) can pick up where we left off.
-Last updated: 2026-07-02.
+Last updated: 2026-08-07.
 
 ## How to resume
 - Everything lives in `C:\Users\dijon\combo`. Nothing is lost between chats.
 - Start a new chat and say "continue the Combo 2 practice app". The assistant
   has a persistent memory note for this project and will read the code.
+- The teacher-facing how-to for everything is MANUAL.html in the repo root.
 - To see it: double-click `index.html`, or run the local preview (port 8780,
   config in `.claude/launch.json`).
-- Content lives in `js/data.js` (tunes, labels, listening, backing) and
-  `js/lessons.js` (the full lesson text per tab). Scores live in
-  `js/scores/autumn-leaves/` as wrapped `.js`.
+- Content: `js/data.js` is STRUCTURE ONLY (machine-managed by the tune kit);
+  the teacher's prose lives in `js/words/<slug>.js` (one per tune, never
+  touched by the kit; merged over the tune at app startup, EDIT ME fields
+  skipped). Lessons: shared essays in `js/lessons.js` + per-tune
+  LESSON_NOTES blocks at the bottom ("On this tune" panels).
+  Scores live in `js/scores/<slug>/` as wrapped `.js`, each carrying a
+  SCORES_META anac flag the app trusts for the 4-bar layout check.
+- The add-tune skill: `.claude/skills/add-tune/SKILL.md` runs the whole
+  pipeline in one conversation ("add Blue Bossa from <folder>").
 
 ## Note on caching
-Local CSS/JS use `?v=N` in `index.html` for cache-busting; score files use
-`SCORE_V` in `js/scores.js`. If a change does not show after reload, bump
-every `?v=N` to `?v=N+1` (and `SCORE_V` if score files changed). Currently
-at v=16 / SCORE_V=7.
+Local CSS/JS use `?v=N` in `index.html`; score files use `SCORE_V` in
+`js/scores.js`. tools/publish.py bumps `?v` automatically on every publish,
+and the kit bumps both on every add. Read the CURRENT values from the files
+rather than from this note.
 
 ## Done
 - Scaffold: setlist + tune view, name + per-tune worked/notes (localStorage).
@@ -122,9 +129,25 @@ at v=16 / SCORE_V=7.
    window.AUDIO_REMOTE in data.js points at it; students unlock once per
    device ("Unlock class audio"). Upload new audio with
    tools/Upload Audio.bat. wrangler is OAuth-logged-in on this machine.
-3. Optional: kit --words flag calling the Claude API to auto-draft tune
-   text; convert the Ray Brown .wav to mp3 (no ffmpeg on this machine).
-3. User to eyeball on a wide screen: side photos, lesson panels, new
+3. PIPELINE OVERHAUL (2026-08-07), from the full audit: kit validates every
+   source BEFORE deleting anything (friendly per-file errors); .mxl
+   accepted; sharp-key transpositions respelled (no 8-sharp signatures or
+   double accidentals); slug-prefix-safe audio cleanup; id/audio collision
+   suffixing; empty-TUNES comma fix; key/tempo/bars auto-detected;
+   playalong link + plain-melody fallback; unmatched folders warned about.
+   Words split into js/words/ (rerun-safe, backup of old data.js block to
+   tools/backups/). Anacrusis verdict shipped per score (SCORES_META,
+   migrated for all 108 files) fixing the miniature Work Song renders.
+   Lessons generalised + per-tune LESSON_NOTES (Work Song no longer shows
+   Autumn Leaves facts). engrave.py: non-4/4 bars left alone, chord
+   symbols filtered from beam/stem logic. Worker: ranges clamped, 416 on
+   unsatisfiable, real HEAD support (deployed). New tooling:
+   upload_audio.py (skip-unchanged manifest tools/.uploaded.json, loud
+   failures), check_site.py (syntax, score/audio existence, upload state,
+   EDIT ME), publish.py (preflight, auto ?v bump, push verify, live poll),
+   Finish Tune.bat, add-tune skill, MANUAL.html.
+4. Optional: convert the Ray Brown .wav to mp3 (no ffmpeg on this machine).
+5. User to eyeball on a wide screen: side photos, lesson panels, new
    practice tools drawer, and test record + speed + metronome on a phone
    once published.
 

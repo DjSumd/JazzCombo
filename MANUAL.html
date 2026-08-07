@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combo 2 Practice Companion - Teacher's Manual</title>
+<style>
+  :root {
+    --bg: #141219; --panel: #1c1922; --ink: #e8e2d6; --dim: #b5ad9e;
+    --brass: #c9a45c; --oxblood: #8a2f3d; --line: #2c2836;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 Georgia, "Times New Roman", serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
+  header { border-bottom: 2px solid var(--oxblood); padding-bottom: 18px; margin-bottom: 8px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; color: var(--brass); font-weight: normal; letter-spacing: 0.5px; }
+  .sub { color: var(--dim); margin: 0; font-style: italic; }
+  h2 {
+    color: var(--brass); font-weight: normal; font-size: 1.35rem;
+    margin: 44px 0 10px; padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  h3 { color: var(--ink); font-size: 1.05rem; margin: 22px 0 6px; }
+  p, li { color: var(--dim); }
+  strong { color: var(--ink); font-weight: bold; }
+  a { color: var(--brass); }
+  code, .path {
+    font-family: Consolas, monospace; font-size: 0.88em; color: var(--ink);
+    background: var(--panel); padding: 1px 6px; border-radius: 4px; white-space: nowrap;
+  }
+  .card {
+    background: var(--panel); border-left: 3px solid var(--oxblood);
+    padding: 14px 18px; margin: 14px 0; border-radius: 0 6px 6px 0;
+  }
+  .card p { margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--brass); font-weight: normal; font-size: 0.95rem; }
+  td { color: var(--dim); font-size: 0.95rem; }
+  td:first-child { color: var(--ink); white-space: nowrap; }
+  ol.steps > li { margin: 10px 0; }
+  .toc { columns: 2; column-gap: 40px; margin: 18px 0 0; padding: 0 0 0 20px; }
+  .toc li { margin: 3px 0; }
+  .tag {
+    display: inline-block; background: var(--oxblood); color: var(--ink);
+    font: bold 0.72rem/1 Verdana, sans-serif; letter-spacing: 1px;
+    padding: 4px 8px; border-radius: 4px; text-transform: uppercase; margin-right: 8px;
+  }
+  @media print {
+    :root { --bg: #fff; --panel: #f4f0e8; --ink: #1a1a1a; --dim: #333;
+            --brass: #7a5c1e; --oxblood: #8a2f3d; --line: #ccc; }
+    body { font-size: 12pt; }
+    .wrap { max-width: none; padding: 0; }
+    h2 { break-after: avoid; }
+    .card, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Combo 2 Practice Companion</h1>
+  <p class="sub">The teacher's manual. Everything lives in the combo folder; every job is a double-click or a sentence to Claude.</p>
+</header>
+
+<ol class="toc">
+  <li><a href="#parts">The parts, in one minute</a></li>
+  <li><a href="#week">The weekly routine</a></li>
+  <li><a href="#students">What students do</a></li>
+  <li><a href="#addtune">Adding a tune</a></li>
+  <li><a href="#words">Editing words later</a></li>
+  <li><a href="#buttons">The buttons</a></li>
+  <li><a href="#audio">The class audio server</a></li>
+  <li><a href="#trouble">When something goes wrong</a></li>
+  <li><a href="#claude">Working with Claude</a></li>
+</ol>
+
+<h2 id="parts">1. The parts, in one minute</h2>
+<p><strong>The live site</strong> is at
+<a href="https://djsumd.github.io/JazzCombo/">https://djsumd.github.io/JazzCombo/</a>.
+That is the link students bookmark. It is built from <strong>this folder</strong>
+(<span class="path">C:\Users\dijon\combo</span>); nothing goes online until you publish.</p>
+<p><strong>The class audio server</strong> holds the full recordings, behind the class
+password, so the commercial audio never sits in the public site. Students without the
+password still get YouTube links.</p>
+<p><strong>The tools folder</strong> holds the double-click buttons. <strong>Your words</strong>
+(shed notes, guidance, listening notes) live in <span class="path">js\words\</span>,
+one small file per tune that no tool ever deletes.</p>
+
+<h2 id="week">2. The weekly routine</h2>
+<ol class="steps">
+  <li><strong>Change the notice.</strong> Open <span class="path">js\data.js</span> in Notepad,
+      find <code>window.NOTICE</code> near the top, change the sentence between the quotes.</li>
+  <li><strong>Change a shed note</strong> (what each tune's focus is this week): open that tune's
+      words file, for example <span class="path">js\words\work-song.js</span>, and edit
+      the <code>shed:</code> line.</li>
+  <li><strong>Double-click <span class="path">tools\Publish.bat</span>.</strong> It checks the
+      site, publishes, and tells you when the update is actually live. If it finds a problem
+      it refuses and says exactly what to fix, so a typo can never blank the site for the class.</li>
+</ol>
+
+<h2 id="students">3. What students do</h2>
+<p>Give them the link. On a phone, the browser menu's <strong>Add to Home Screen</strong>
+installs it like an app with the Combo 2 icon, and the scores and lessons work offline
+after the first visit.</p>
+<p>The first time they tap a recording they will see <strong>Unlock class audio</strong>.
+Tell them the class password out loud in class; they type it once per device and every
+recording, A to B loop and speed control works from then on. The password is deliberately
+not written in this manual or anywhere in the project.</p>
+<div class="card">
+  <p><span class="tag">Tip</span>Recording themselves needs the browser's microphone
+  permission (they just tap Allow) and works on the published site, not from a
+  double-clicked local copy.</p>
+</div>
+
+<h2 id="addtune">4. Adding a tune</h2>
+<p>Four double-clicks. The full detail, including exactly what goes in each folder, is in
+<span class="path">tools\ADDING-A-TUNE.md</span>; this is the shape of it:</p>
+<ol class="steps">
+  <li><strong>New Tune.bat</strong> asks for the tune name and makes an empty folder on the
+      Desktop under <span class="path">Tunes\</span>, with a checklist inside. Fill it from your
+      generator apps and MuseScore. Export MusicXML with <strong>Concert Pitch ON</strong>
+      for anything marked concert; plain or compressed (.mxl) both work.</li>
+  <li><strong>Add Tune.bat</strong>: drag the filled folder onto it. It checks every file first
+      and changes nothing if one is broken. Then it builds all transpositions and tabs,
+      copies the audio, and opens the tune's words file and the app.</li>
+  <li><strong>Write the words</strong> in the words file it opened, replacing every EDIT ME.
+      Or say to Claude: <em>"add-tune words for Blue Bossa"</em> and approve its draft.
+      Unfinished EDIT ME fields are hidden from students automatically.</li>
+  <li><strong>Finish Tune.bat</strong> uploads the new audio to the class server, re-checks
+      everything, publishes, and confirms the site is live. Then click through the new
+      tune's tabs once yourself.</li>
+</ol>
+<div class="card">
+  <p><span class="tag">Safe</span>Re-running a tune (drag the folder onto Add Tune.bat again,
+  answer <code>y</code>) rebuilds its scores and audio but <strong>never touches your
+  words</strong>, and backs up the old data besides. Fixing an awkward register costs
+  nothing any more.</p>
+</div>
+
+<h2 id="words">5. Editing words later</h2>
+<p>Everything you wrote is in <span class="path">js\words\&lt;tune&gt;.js</span>: facts, shed,
+guidance paragraphs, the play-along caption, bass level notes, and the listening sig
+paragraphs. Edit in Notepad, save, double-click <strong>Publish.bat</strong>. The deep-dive
+lessons live in <span class="path">js\lessons.js</span>: shared essays at the top, and an
+"On this tune" block per tune at the bottom.</p>
+
+<h2 id="buttons">6. The buttons</h2>
+<table>
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td>New Tune.bat</td><td>Makes an empty tune folder on the Desktop with a checklist.</td></tr>
+  <tr><td>Add Tune.bat</td><td>Turns a tune folder into scores, tabs, audio and a words file. Checks everything before changing anything.</td></tr>
+  <tr><td>Upload Audio.bat</td><td>Sends new or changed recordings to the class audio server. Skips what is already there; tells you loudly if anything failed.</td></tr>
+  <tr><td>Publish.bat</td><td>Safety checks, then puts the current folder live. Refuses politely if something would break the site, and confirms when the update is served.</td></tr>
+  <tr><td>Finish Tune.bat</td><td>Upload Audio + Publish in one go. The normal way to finish a tune.</td></tr>
+</table>
+
+<h2 id="audio">7. The class audio server</h2>
+<p>The recordings are commercial, so they stay out of the public site. Instead they sit in
+a private Cloudflare store and stream through a small guard that checks the class
+password. Costs nothing at class scale. The technical runbook is
+<span class="path">tools\cloudflare\CLOUDFLARE.md</span>.</p>
+<ul>
+  <li><strong>Changing the password</strong> (say, each new year): ask Claude to rotate the
+      class audio password, or run
+      <code>npx wrangler secret put CLASS_KEY</code> in the
+      <span class="path">tools\cloudflare</span> folder and type the new one. Students then
+      re-enter it once (the app offers "Re-enter class password" by itself).</li>
+  <li><strong>New audio</strong> reaches it via Upload Audio.bat or Finish Tune.bat; nothing
+      else to remember.</li>
+</ul>
+
+<h2 id="trouble">8. When something went wrong</h2>
+<table>
+  <tr><th>Symptom</th><th>What is happening and what to do</th></tr>
+  <tr><td>Publish.bat refuses</td>
+      <td>Read its list; each line names the fix. Most common: audio not uploaded yet
+          (run Upload Audio.bat) or an EDIT ME still showing in data.js.</td></tr>
+  <tr><td>Add Tune.bat stops with a file list</td>
+      <td>Those exports could not be read. Nothing was changed. Re-export them as MusicXML
+          from the program that made them and drag the folder on again.</td></tr>
+  <tr><td>A part sits in a strange register</td>
+      <td>Re-export that source an octave up or down, re-drag the folder, answer y.
+          Your words are safe.</td></tr>
+  <tr><td>A recording will not play at home</td>
+      <td>Student taps Unlock class audio and types the password exactly. If it still
+          fails, they should tell you: the app's note also mentions a moved file, which
+          is a you-problem (rerun Upload Audio.bat), not a them-problem.</td></tr>
+  <tr><td>A change is not showing on a phone</td>
+      <td>Publishing bumps the version for you; give it two minutes and pull down to
+          refresh. Installed home screen copies update on the next open after that.</td></tr>
+  <tr><td>Norton blocks something during publishing or upload</td>
+      <td>It is being suspicious of Node (the uploader). Choose Allow for node.exe.
+          This happened during setup and is a false alarm.</td></tr>
+  <tr><td>Uploads fail with a login message</td>
+      <td>The Cloudflare sign-in expired. Open a terminal in the combo folder, run
+          <code>npx wrangler login</code>, approve in the browser, then run the upload again.</td></tr>
+</table>
+
+<h2 id="claude">9. Working with Claude</h2>
+<p>Start any Claude session <strong>in the combo folder</strong> and it knows this project.
+Useful sentences:</p>
+<ul>
+  <li><em>"Add Blue Bossa from Desktop\Tunes\Blue Bossa"</em> - the whole pipeline: kit,
+      words drafted in your voice for approval, lesson notes, upload, publish, live check.</li>
+  <li><em>"add-tune words for Blue Bossa"</em> - just the words and lesson notes, when you
+      already ran the kit yourself.</li>
+  <li><em>"Rotate the class audio password"</em> - sets a new password on the server and
+      reminds you what to tell the class.</li>
+  <li><em>"Continue the Combo 2 practice app"</em> - anything else; it reads the code and
+      the status notes and picks up where things left off.</li>
+</ul>
+<p>Everything Claude writes for students is in your name. Read it before it goes live;
+that step is built into the add-tune flow on purpose.</p>
+
+</div>
+</body>
+</html>

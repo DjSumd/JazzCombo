@@ -1,6 +1,9 @@
 /* Full lessons, one per subject. University-level companion text shown in a
-   collapsible panel on each tab. Content only: edit freely, keep the shape
-   { title, intro, sections: [{ h, ps: [paragraphs] }] }.
+   collapsible panel on each tab. The essays are shared between tunes, so
+   they stay general; everything specific to one tune lives at the bottom in
+   window.LESSON_NOTES and is shown first as an "On <tune>" panel.
+   Shapes:  LESSONS[subject] = { title, intro, sections: [{ h, ps: [...] }] }
+            LESSON_NOTES[tuneId][subject] = [paragraphs]
    House style: Australian English, no em-dashes. */
 
 window.LESSONS = {
@@ -8,27 +11,24 @@ window.LESSONS = {
   /* ------------------------------------------------------------------ */
   melody: {
     title: "The melody: construction, harmony and interpretation",
-    intro: "This lesson looks at where Autumn Leaves comes from, how its melody is engineered, why it fits the chords so perfectly, and how to move from reading it to owning it.",
+    intro: "This lesson looks at what a standard is, how strong melodies are engineered, why they fit their chords so well, and how to move from reading a melody to owning it. The On panel above covers this tune in particular.",
     sections: [
-      { h: "Where the song comes from",
+      { h: "What a standard is",
         ps: [
-          "Autumn Leaves began in France in the 1940s as Les Feuilles mortes, with music by Joseph Kosma and a French lyric by the poet Jacques Prevert. Johnny Mercer later added the English lyric, and by the 1950s it had become one of the most recorded songs in jazz.",
-          "A song like this is called a standard: a piece the whole jazz community knows, so that musicians who have never met can play together without rehearsal. Learning a standard deeply, rather than many tunes shallowly, is how jazz musicians have always built their craft. Autumn Leaves is often the first standard taught because its harmony is a nearly perfect textbook of tonal music."
+          "A standard is a piece the whole jazz community knows, so that musicians who have never met can play together without rehearsal. Standards began life as show tunes, film songs and jazz originals, and survived because improvisers found their harmony worth living inside. Learning a standard deeply, rather than many tunes shallowly, is how jazz musicians have always built their craft."
         ] },
-      { h: "The form",
+      { h: "Know the form",
         ps: [
-          "The tune is 32 bars long with the shape AABC: two identical 8 bar A sections, a B section, and a final C section. Each chorus of melody or soloing travels once around this loop. Knowing the form is not optional. It is what stops you getting lost, and it is how you hear a soloist building a story: everything they play sits somewhere on this 32 bar map.",
-          "Notice also that every phrase begins before the barline with a three note pickup, called an anacrusis. Starting phrases on an upbeat rather than the downbeat is a deep habit of swing phrasing, and this melody teaches it from the very first notes."
+          "Every tune has a form: a fixed number of bars with a shape, such as a 32 bar AABA or a 12 bar blues, that the band loops for the whole performance. Each trip around the loop is a chorus. Knowing the form is not optional. It is what stops you getting lost, and it is how you hear a soloist building a story: everything they play sits somewhere on that map. Before anything else, count your tune's form until you can feel each section arrive."
         ] },
-      { h: "How the melody is engineered",
+      { h: "How melodies are engineered",
         ps: [
-          "The A section is a sequence: one short idea, a rising three note pickup into a long held note, repeated again and again, with each repetition starting one scale step lower. The held notes themselves walk down the scale. This is classical melodic craft, the same devices you find in Bach or Mozart: a motif, repeated in sequence, with a clear direction of travel.",
-          "Because the material is so economical, the melody is easy to remember and easy to hear. When you improvise on this tune later, that is the lesson to steal: a simple idea, repeated with one thing changed, is far stronger than a stream of unrelated notes."
+          "Strong melodies are economical. Take one short idea, a motif, then repeat it, move it up or down in sequence, or answer it, changing one thing at a time. This is classical melodic craft, the same devices you find in Bach or Mozart, and jazz standards are full of it. Study this tune's melody and find its motif: where it repeats exactly, where it repeats changed, and what direction the whole line travels.",
+          "When you improvise later, that is the lesson to steal: a simple idea, repeated with one thing changed, is far stronger than a stream of unrelated notes."
         ] },
-      { h: "Why it welds to the harmony",
+      { h: "Melody and harmony",
         ps: [
-          "Check each long note against the chord symbols and you will find something remarkable: each held note is the third of the chord it starts on, and as the harmony moves it becomes the seventh of the next chord. Thirds and sevenths are the guide tones, the two notes that define every chord, so the melody is essentially a decorated guide tone line.",
-          "This is why the tune sounds inevitable, and it is why the Melody, Chords and Guide tones tabs in this app are really one lesson in three views. Cross reference them: play a long melody note, name its function in the chord of the moment, and watch its role change as the next chord arrives without the note moving."
+          "Check each long note of a good melody against the chord symbols and a pattern appears: the held notes are usually chord tones, and very often the third or seventh, the guide tones that define each chord. As the harmony moves, the same held note changes job, the third of one chord becoming the seventh of the next. This is why great tunes sound inevitable, and it is why the Melody and Theory tabs in this app are really one lesson in two views. Play a long melody note, name its function in the chord of the moment, and watch its role change as the next chord arrives."
         ] },
       { h: "Swing quavers and articulation",
         ps: [
@@ -37,11 +37,11 @@ window.LESSONS = {
         ] },
       { h: "Phrasing like a singer",
         ps: [
-          "This melody carries a lyric, and the great instrumental versions all phrase as though the words were still there. Find Mercer's lyric and learn it, even silently. It tells you where the sentence begins and ends, which notes are stressed syllables, and where the emotional weight of each phrase sits. Playing a melody without knowing its lyric is like reciting a poem in a language you do not speak."
+          "Many standards carry a lyric, and the great instrumental versions phrase as though the words were still there. If your tune has one, find it and learn it, even silently. It tells you where the sentence begins and ends, which notes are stressed syllables, and where the emotional weight of each phrase sits. Playing a melody without knowing its lyric is like reciting a poem in a language you do not speak."
         ] },
       { h: "From the page to a personal statement",
         ps: [
-          "The written melody is a skeleton, not a script. Compare it with how Miles Davis states the head on the Miles Davis view in this tab: he delays entries, leaves space, drops notes out, and lets the rhythm section breathe around him. He never destroys the identity of the tune, but he places it, like a great actor delivering a familiar line.",
+          "The written melody is a skeleton, not a script. Compare it with how the artists on the Listen tab state the head: they delay entries, leave space, drop notes out, and let the rhythm section breathe. They never destroy the identity of the tune, but they place it, like a great actor delivering a familiar line.",
           "Work through three stages. First learn the melody exactly as written until it is effortless from memory. Second, keep the pitches but experiment with placement: start phrases a beat late, hold notes longer, sit behind the beat. Third, ornament sparingly, a grace note here, a turn there. If a listener can no longer recognise the song, you have gone too far."
         ] },
       { h: "Memorisation method",
@@ -55,41 +55,40 @@ window.LESSONS = {
   /* ------------------------------------------------------------------ */
   solos: {
     title: "Transcribed solos: how improvisers build lines",
-    intro: "A transcription is a window into a master musician's thinking. This lesson covers why transcription is the core discipline of jazz study, how to work on one properly, and the specific line-building devices you will find inside these solos.",
+    intro: "A transcription is a window into a master musician's thinking. This lesson covers why transcription is the core discipline of jazz study, how to work on one properly, and the line-building devices you will find inside the solos on this tab.",
     sections: [
       { h: "Why transcription is the centre of jazz study",
         ps: [
-          "Jazz is an aural tradition. The music was developed by ear, transmitted by recordings, and only afterwards written down. Notation is a record of what happened, not the source of it. Transcribing, meaning learning a recorded solo by ear, is how nearly every significant improviser in history acquired the language, in the same way children acquire speech: by imitating fluent speakers.",
-          "The solos in this tab were recorded in 1958 on the album Somethin' Else, with Cannonball Adderley on alto saxophone and Miles Davis on trumpet. They make a perfect study pair because they represent opposite ends of one spectrum: Cannonball is abundant, bluesy and virtuosic; Miles is spare, melodic and patient. Both are complete statements."
+          "Jazz is an aural tradition. The music was developed by ear, transmitted by recordings, and only afterwards written down. Notation is a record of what happened, not the source of it. Transcribing, meaning learning a recorded solo by ear, is how nearly every significant improviser in history acquired the language, in the same way children acquire speech: by imitating fluent speakers."
         ] },
       { h: "The method, step by step",
         ps: [
           "Work in small pieces, one phrase of two to four bars. Use the play along player above the score and its A to B loop to isolate the phrase. Listen until you can sing it accurately from memory, away from the recording. Then find it on your instrument by ear, slowly, before you look at the notation. Only use the written music to check and correct.",
           "This order matters. If you read first, the phrase enters your eyes and fingers but not your ears, and it will never surface in your own playing. Ear first, instrument second, paper last.",
-          "Once a phrase is under your fingers, analyse it: name what each note is doing against the chord. Then move it: play it over the other ii V I sections of the tune, and in other keys. A phrase you can only play in one place is a museum piece; a phrase you can deploy anywhere is vocabulary."
+          "Once a phrase is under your fingers, analyse it: name what each note is doing against the chord. Then move it: play it over the other cadences of the tune, and in other keys. A phrase you can only play in one place is a museum piece; a phrase you can deploy anywhere is vocabulary."
         ] },
       { h: "Chord tones on strong beats",
         ps: [
-          "The first law of bebop era line building: chord tones, meaning the root, third, fifth and seventh, tend to land on the strong parts of the bar, while scale steps and chromatic notes fall in between. Test any bar of Cannonball's solo against this and you will find it holds with striking consistency. The line spells the harmony as it goes, which is why these solos would still make sense played completely alone.",
+          "The first law of bebop era line building: chord tones, meaning the root, third, fifth and seventh, tend to land on the strong parts of the bar, while scale steps and chromatic notes fall in between. Test any bar of the busiest solo on this tab against this and you will find it holds with striking consistency. The line spells the harmony as it goes, which is why these solos would still make sense played completely alone.",
           "When you practise, reverse engineer this: put a chord tone on beat one and beat three of each bar and fill the gaps by step. That single constraint will make your lines sound organised immediately."
         ] },
       { h: "Approach devices: the connective tissue",
         ps: [
           "Between chord tones, this language uses a small set of standard connectors. A chromatic approach arrives at a target from a semitone below or above. An enclosure surrounds the target, typically the scale note above then the semitone below, before landing. Passing tones fill the gap between two chord tones. The bebop scale is a scale with one added chromatic passing note, arranged so that chord tones keep landing on the beats.",
-          "Hunt for these in the solos. Circle every enclosure you can find in one chorus of Cannonball. Once you can see them, you will start to hear them everywhere in this music, and then you can build your own."
+          "Hunt for these in the solos. Circle every enclosure you can find in one chorus. Once you can see them, you will start to hear them everywhere in this music, and then you can build your own."
         ] },
-      { h: "One cadence, one line: ii V I vocabulary",
+      { h: "One cadence, one line",
         ps: [
-          "Autumn Leaves is almost nothing but ii V I cadences, which is exactly why teachers assign it. Improvisers do not think one chord at a time through a cadence; they play a shaped line that traverses the whole ii V I as one gesture, usually riding the guide tone resolutions. When you extract a phrase from these solos, extract the whole cadence's worth, and file it as a ii V I line, not as three chords' worth of fragments."
+          "Most standards are chains of ii V I cadences, which is exactly why teachers assign them. Improvisers do not think one chord at a time through a cadence; they play a shaped line that traverses the whole ii V I as one gesture, usually riding the guide tone resolutions. When you extract a phrase from these solos, extract the whole cadence's worth, and file it as a ii V I line, not as three chords' worth of fragments."
         ] },
       { h: "Rhythm, space and phrasing",
         ps: [
-          "Where a phrase starts matters more than what it contains. Notice how often these players enter after beat one, how phrase lengths vary, and how much silence Miles leaves. Space is not the absence of music; it is punctuation, and it is what lets the rhythm section answer. Notice also placement against the beat: laying back slightly for relaxation, pushing for urgency.",
+          "Where a phrase starts matters more than what it contains. Notice how often great players enter after beat one, how phrase lengths vary, and how much silence the sparser players leave. Space is not the absence of music; it is punctuation, and it is what lets the rhythm section answer. Notice also placement against the beat: laying back slightly for relaxation, pushing for urgency.",
           "As intensity rises across a solo you will hear rhythmic devices before you hear pitch devices: triplets, double time bursts, repeated rhythmic figures. Steal the shapes of intensity, not just the notes."
         ] },
       { h: "Motivic development: telling a story",
         ps: [
-          "Great solos are built the way the tune's own melody is built: an idea is stated, repeated, varied, moved up or down in sequence, stretched or compressed. Follow one chorus and track a single motif through it. This is the same discipline composers call development, done in real time. When you improvise, try the exercise of making your second phrase a variation of your first, and your third an answer to both."
+          "Great solos are built the way tunes themselves are built: an idea is stated, repeated, varied, moved up or down in sequence, stretched or compressed. Follow one chorus and track a single motif through it. This is the same discipline composers call development, done in real time. When you improvise, try the exercise of making your second phrase a variation of your first, and your third an answer to both."
         ] },
       { h: "Articulation and sound",
         ps: [
@@ -98,7 +97,7 @@ window.LESSONS = {
       { h: "From imitation to a personal vocabulary",
         ps: [
           "Keep a lick journal, and the notes box on this tab is a fine place for it. For each phrase you learn, record where it came from, what it is doing harmonically, and where you have used it. One phrase learned this deeply each week, moved through keys and deployed over the backing track, will transform your playing inside a year. Ten solos skimmed will not.",
-          "The end goal is not to sound like Cannonball or Miles. It is to pass their language through your own ear and hands so many times that what comes out eventually carries your accent."
+          "The end goal is not to sound like the players you copy. It is to pass their language through your own ear and hands so many times that what comes out eventually carries your accent."
         ] }
     ]
   },
@@ -106,39 +105,33 @@ window.LESSONS = {
   /* ------------------------------------------------------------------ */
   chords: {
     title: "Chords: construction and function",
-    intro: "This lesson covers how seventh chords are built, what each chord in Autumn Leaves is doing and why, and how functional harmony, the grammar of tonal music, actually works.",
+    intro: "This lesson covers how seventh chords are built and how functional harmony, the grammar of tonal music, actually works. The On panel above walks through this tune's own changes.",
     sections: [
       { h: "Building seventh chords",
         ps: [
           "Jazz harmony is built in stacked thirds. A triad is root, third and fifth; add another third and you have a seventh chord, the basic unit of jazz. The quality of a chord is decided by whether its third, fifth and seventh are major, minor, perfect or flattened.",
-          "Autumn Leaves uses five qualities, which between them cover most of tonal jazz. The minor seventh (such as Cm7: C, E flat, G, B flat), the dominant seventh (F7: F, A, C, E flat), the major seventh (B flat major 7: B flat, D, F, A), the half diminished or minor seven flat five (Am7 flat 5: A, C, E flat, G), and the minor sixth (Gm6: G, B flat, D, E). Spell each one aloud from the reference on this tab until the qualities are automatic."
+          "Five qualities cover most of tonal jazz. The minor seventh (such as Cm7: C, E flat, G, B flat), the dominant seventh (F7: F, A, C, E flat), the major seventh (B flat major 7: B flat, D, F, A), the half diminished or minor seven flat five (Am7 flat 5: A, C, E flat, G), and the minor sixth (Gm6: G, B flat, D, E). Spell each quality aloud from your tune's chord reference until they are automatic."
         ] },
       { h: "Function: the ii V I engine",
         ps: [
-          "Chords are not isolated colours; they have jobs. Tonal music runs on a cycle of tension and release: a predominant chord (the ii) leans towards a dominant chord (the V), which demands resolution to the tonic (the I). Root movement falls in fifths, the strongest progression in Western music.",
-          "Autumn Leaves is a chain of exactly this. Cm7 to F7 to B flat major 7 is ii V I in B flat major. Am7 flat 5 to D7 to Gm6 is ii V i in G minor. Learn to see these three chord units as single words rather than three letters, because that is how improvising musicians read harmony."
-        ] },
-      { h: "Two keys, one key signature",
-        ps: [
-          "The whole 32 bars is built from those two cadences, alternating. B flat major and G minor are relative keys: they share a key signature of two flats, so the tune sits in one seven note world with a single crucial exception, the F sharp inside D7. The E flat major 7 chord is simply chord IV of B flat major, extending the major cadence by one more fall of a fifth.",
-          "This is why the tune feels unified despite changing chords every bar: nearly everything is drawn from one scale, organised into two gravitational centres."
+          "Chords are not isolated colours; they have jobs. Tonal music runs on a cycle of tension and release: a predominant chord (the ii) leans towards a dominant chord (the V), which demands resolution to the tonic (the I). Root movement falls in fifths, the strongest progression in Western music. Learn to see each ii V I unit as a single word rather than three letters, because that is how improvising musicians read harmony."
         ] },
       { h: "Why the dominant chord pulls",
         ps: [
-          "Inside every dominant seventh is a tritone, the unstable interval between its third and seventh. In F7 that is A against E flat; the A wants to rise to B flat and the E flat wants to fall to D, which lands you inside the tonic chord. In D7 the F sharp aches upward to G. That physical pull is the engine of the entire tune, and of tonal music generally. When you can hear the tritone resolving, you can hear where harmony is going before it gets there."
+          "Inside every dominant seventh is a tritone, the unstable interval between its third and seventh. In F7 that is A against E flat; the A wants to rise to B flat and the E flat wants to fall to D, which lands you inside the tonic chord of B flat. That physical pull is the engine of tonal music. When you can hear the tritone resolving, you can hear where harmony is going before it gets there."
         ] },
       { h: "Minor key harmony",
         ps: [
-          "The minor cadence deserves close attention because it differs from the major one in principled ways. The ii chord in minor is half diminished, its flattened fifth borrowed from the minor scale. The V chord, D7, needs an F sharp that natural minor does not contain, so it is borrowed from the harmonic minor scale: that raised leading note is what makes the cadence bite.",
-          "The tonic arrives as G minor 6 rather than G minor 7. The sixth, E natural, gives a stable, settled colour appropriate to a point of arrival, where a minor seventh would make the tonic sound like another ii chord about to travel somewhere else. Tonic minor chords in jazz typically take a sixth or a major seventh for exactly this reason."
+          "Minor cadences differ from major ones in principled ways. The ii chord in minor is half diminished, its flattened fifth borrowed from the minor scale. The V chord needs a raised leading note that natural minor does not contain, so it is borrowed from the harmonic minor scale: that accidental is what makes a minor cadence bite, and spotting it on a lead sheet tells you instantly that the music has turned towards a minor key.",
+          "The tonic of a minor key usually arrives as a minor sixth or minor major seventh chord rather than a minor seventh. The sixth gives a stable, settled colour appropriate to a point of arrival, where a minor seventh would make the tonic sound like another ii chord about to travel somewhere else."
         ] },
       { h: "Harmonic rhythm",
         ps: [
-          "Harmonic rhythm is the rate at which chords change. Autumn Leaves moves mostly one chord per bar, relaxing to a two bar tonic at phrase ends, and quickening to two chords per bar near the end of the form. Feel this pacing: where the harmony slows you can stretch out melodically, and where it quickens your lines need to tighten their aim."
+          "Harmonic rhythm is the rate at which chords change, and every tune has its own pacing: some move one chord per bar, some sit on one chord for four bars, most mix both. Map your tune's pacing. Where the harmony slows you can stretch out melodically, and where it quickens your lines need to tighten their aim."
         ] },
       { h: "Voice leading between chords",
         ps: [
-          "Chords connect most smoothly when each voice moves the smallest possible distance. Because the roots fall in fifths, the upper notes barely move at all: one note is usually shared between adjacent chords and the others move by step. Play the chords as arpeggios but connect them by nearest note rather than jumping to each new root and you will hear the difference immediately. The Guide tones tab isolates exactly this skeleton, and the Piano tab shows it becoming real accompaniment."
+          "Chords connect most smoothly when each voice moves the smallest possible distance. When roots fall in fifths, the upper notes barely move at all: one note is usually shared between adjacent chords and the others move by step. Play the chords as arpeggios but connect them by nearest note rather than jumping to each new root and you will hear the difference immediately. The Guide tones view isolates exactly this skeleton, and the Piano tab shows it becoming real accompaniment."
         ] },
       { h: "How to practise this",
         ps: [
@@ -146,7 +139,7 @@ window.LESSONS = {
         ] },
       { h: "Beyond the seventh: a preview of tensions",
         ps: [
-          "Above the seventh, chords extend to ninths, elevenths and thirteenths, the tensions that give jazz its colour. They are the same stacked thirds continued, and which tensions fit is decided by the chord scale, covered in the Chord scales lesson. For now, notice that the melody of Autumn Leaves already touches tensions in passing, and that every voicing level in the Piano tab beyond level five is adding exactly these notes."
+          "Above the seventh, chords extend to ninths, elevenths and thirteenths, the tensions that give jazz its colour. They are the same stacked thirds continued, and which tensions fit is decided by the chord scale, covered in the Chord scales lesson. Most melodies already touch tensions in passing, and every voicing level in the Piano tab beyond the shells is adding exactly these notes."
         ] }
     ]
   },
@@ -154,7 +147,7 @@ window.LESSONS = {
   /* ------------------------------------------------------------------ */
   guidetones: {
     title: "Guide tones: the voice-leading skeleton",
-    intro: "Two notes per chord, the third and the seventh, carry nearly all the harmonic information in tonal jazz. This lesson explains why, traces the guide tone lines through Autumn Leaves, and shows how to use them in soloing and accompaniment.",
+    intro: "Two notes per chord, the third and the seventh, carry nearly all the harmonic information in tonal jazz. This lesson explains why, and shows how to use them in soloing and accompaniment. The On panel above traces the line through this tune.",
     sections: [
       { h: "Why the third and the seventh",
         ps: [
@@ -162,26 +155,26 @@ window.LESSONS = {
         ] },
       { h: "The seven to three resolution",
         ps: [
-          "The signature move of tonal jazz is this: the seventh of one chord falls by a semitone or tone to become the third of the next, while the other guide tone holds still. In Cm7 moving to F7, the B flat falls to A while the E flat stays. In F7 moving to B flat major 7, the E flat falls to D while the A holds. Every ii V I in the tune executes this same handshake.",
-          "This is the tritone resolution from the Chords lesson seen from inside the voices, and it is the oldest rule in Western harmony: sevenths resolve downward by step. Bach's chorales obey it and so does Cannonball Adderley."
+          "The signature move of tonal jazz is this: the seventh of one chord falls by a semitone or tone to become the third of the next, while the other guide tone holds still. In Cm7 moving to F7, the B flat falls to A while the E flat stays. In F7 moving to B flat major 7, the E flat falls to D while the A holds. Every ii V I executes this same handshake.",
+          "This is the tritone resolution from the Chords lesson seen from inside the voices, and it is the oldest rule in Western harmony: sevenths resolve downward by step. Bach's chorales obey it and so does every bebop solo."
         ] },
-      { h: "The chain through Autumn Leaves",
+      { h: "Reading the two voice reference",
         ps: [
-          "Read the two voice reference on this tab from left to right and you will see the whole tune reduced to two interleaved lines that take turns stepping downward: one voice holds while the other falls, then they swap. In concert pitch the opening runs E flat with B flat, then E flat with A, then D with A, then D with G, and so on through the form.",
-          "Notice how little movement there is. Eight bars of harmony are traversed with each voice moving only a few steps. That economy is what smooth harmony means, and it is the model for how your own lines and voicings should travel between chords: by the nearest available note, not by leaping to each new root."
+          "Read this tab's two voice reference from left to right and you will see the whole tune reduced to two interleaved lines that take turns stepping downward: one voice holds while the other falls, then they swap.",
+          "Notice how little movement there is. Whole sections of harmony are traversed with each voice moving only a few steps. That economy is what smooth harmony means, and it is the model for how your own lines and voicings should travel between chords: by the nearest available note, not by leaping to each new root."
         ] },
       { h: "Guide tones as a solo skeleton",
         ps: [
-          "The single most efficient improvisation exercise on this tune: play only guide tones, in time, with the backing track, choosing whichever of the two lets you move by the smallest step at each change. It uses two notes per bar and it will sound harmonically perfect, because you are playing the skeleton that every great solo hangs from.",
+          "The single most efficient improvisation exercise on any tune: play only guide tones, in time, with the backing track, choosing whichever of the two lets you move by the smallest step at each change. It uses two notes per bar and it will sound harmonically perfect, because you are playing the skeleton that every great solo hangs from.",
           "Then decorate. Approach each guide tone from a step above, then from a semitone below, then enclose it with both. You are now improvising real jazz language, built outward from the strongest possible frame. Compare the transcribed solos and you will find the masters doing exactly this: their long notes and phrase targets are overwhelmingly thirds and sevenths."
         ] },
       { h: "Guide tones in accompaniment",
         ps: [
-          "Levels one to three of the Piano tab are guide tones made physical: two note shells, in either hand, then over a bass root. Pianists from Bud Powell onward built left hand accompaniment on exactly these shells, leaving the right hand free for melody. Horn players in a section sustain guide tone lines behind a soloist as backgrounds. Arrangers voice ensembles outward from them. It is the same two notes doing all of these jobs."
+          "The first levels of the Piano tab are guide tones made physical: two note shells, in either hand, then over a bass root. Pianists from Bud Powell onward built left hand accompaniment on exactly these shells, leaving the right hand free for melody. Horn players in a section sustain guide tone lines behind a soloist as backgrounds. Arrangers voice ensembles outward from them. It is the same two notes doing all of these jobs."
         ] },
       { h: "Training your ear on them",
         ps: [
-          "Sing the guide tone line through the whole form with the backing track, one voice at a time, then swapping voices at each phrase. When you can do that from memory you will discover you can hear the harmony of Autumn Leaves without an instrument, which is the actual goal: harmony as something heard, not calculated.",
+          "Sing the guide tone line through the whole form with the backing track, one voice at a time, then swapping voices at each phrase. When you can do that from memory you will discover you can hear the tune's harmony without an instrument, which is the actual goal: harmony as something heard, not calculated.",
           "Then carry the skill outward: on any new tune you learn, find and sing the guide tone lines first. It is the fastest known route into a set of changes, and it never stops being useful, from your first standard to conservatoire auditions and beyond."
         ] }
     ]
@@ -190,7 +183,7 @@ window.LESSONS = {
   /* ------------------------------------------------------------------ */
   chordscales: {
     title: "Chord scales: a colour map for improvisers",
-    intro: "Chord scale theory pairs every chord with a scale containing its chord tones plus the tensions that colour it. This lesson explains the system, applies it to every chord in Autumn Leaves, and is honest about the theory's limits.",
+    intro: "Chord scale theory pairs every chord with a scale containing its chord tones plus the tensions that colour it. This lesson explains the system and is honest about its limits. The On panel above maps this tune chord by chord.",
     sections: [
       { h: "What chord scale theory is",
         ps: [
@@ -201,15 +194,9 @@ window.LESSONS = {
         ps: [
           "Start a major scale from each of its seven degrees in turn and you get seven modes, each with its own colour and its own natural chord. Jazz names them with Greek names: Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian, from the first to the seventh degree. Modes are not exotic extras; they are simply the major scale heard from different homes, and they answer the question of which scale fits which chord within a key."
         ] },
-      { h: "The map for Autumn Leaves, chord by chord",
+      { h: "One pool, many names",
         ps: [
-          "In concert pitch: Cm7 takes C Dorian, the minor mode with a bright natural sixth. F7 takes F Mixolydian, the dominant scale. B flat major 7 takes B flat Ionian, the plain major scale. E flat major 7, as chord IV, takes E flat Lydian, whose raised fourth avoids the one clashing note that plain major would give it. Am7 flat 5 takes A Locrian. All transpositions in this app show the same relationships in your key.",
-          "Now the insight that simplifies everything: C Dorian, F Mixolydian, B flat Ionian, E flat Lydian and A Locrian are all the same seven notes, the B flat major scale. Five different chord symbols, one pool of notes. What changes from chord to chord is not the scale but the hierarchy inside it: which notes are chord tones to land on, and which are passing colour."
-        ] },
-      { h: "The minor key exception, where the real colour lives",
-        ps: [
-          "The one place the seven note pool genuinely changes is the D7 resolving to G minor. The classic choice is D Phrygian dominant, the fifth mode of G harmonic minor, whose F sharp and E flat give the cadence its dark, Spanish tinged pull. The more modern option is the D altered scale, the seventh mode of E flat melodic minor, which sharpens the tension further. For the tonic G minor 6 chord, G melodic minor or G Dorian both supply the E natural the chord needs.",
-          "A refinement worth knowing: on the half diminished chord, many players prefer Locrian with a natural ninth, borrowed from melodic minor, because the plain Locrian ninth sits harshly against the chord. Try both against the backing track and let your ear vote."
+          "Here is the insight that simplifies everything: within one key, most of a tune's chord scales turn out to be the same seven notes wearing different names. Several chord symbols, one pool. What changes from chord to chord is not the scale but the hierarchy inside it: which notes are chord tones to land on, and which are passing colour. The genuinely new notes usually arrive only at the minor cadences, where the dominant borrows its raised leading note. Find those moments in your tune; they are where the real colour lives."
         ] },
       { h: "Chord tones, tensions and the so-called avoid note",
         ps: [
@@ -230,39 +217,30 @@ window.LESSONS = {
   /* ------------------------------------------------------------------ */
   keycentres: {
     title: "Key centres: hearing harmony in paragraphs",
-    intro: "Chords are words; keys are paragraphs. This lesson shows how Autumn Leaves organises its 32 bars around two related tonal centres, how to analyse that with Roman numerals, and how thinking in key centres transforms improvising.",
+    intro: "Chords are words; keys are paragraphs. This lesson shows how tunes organise their bars around tonal centres, how to analyse that with Roman numerals, and how thinking in key centres transforms improvising. The On panel above maps this tune's centres.",
     sections: [
       { h: "What a key centre is",
         ps: [
           "A key is a gravitational field: one note, the tonic, that all the others lean towards, with a scale and a family of chords that belong to it. Hearing in key centres means noticing which field you are inside at any moment, rather than treating every chord as a separate event. It is the difference between reading letter by letter and reading whole phrases."
         ] },
-      { h: "Relative major and minor",
-        ps: [
-          "Autumn Leaves lives in two keys at once: B flat major and G minor, called relative keys because they share the same two flat key signature and the same seven notes. What distinguishes them is not the notes but the centre of gravity: the same material orbits B flat in one paragraph and G in the next.",
-          "The audible signal of the shift is a single accidental: the F sharp inside the D7 chord. F sharp does not belong to B flat major; the moment you hear it, the music has turned its face towards G minor. Train yourself to notice that note. It is the hinge of the entire composition."
-        ] },
       { h: "Cadences define keys",
         ps: [
-          "A key is established by its cadence, the ii V I motion that aims at its tonic. Cm7, F7, B flat major 7 plants a flag on B flat major. Am7 flat 5, D7, G minor 6 plants a flag on G minor. Since the tune consists almost entirely of these two cadences taking turns, the form is really a conversation between the two keys, with the minor getting the final word.",
-          "The technical term for a brief lean into another key is tonicisation, as opposed to a full modulation that settles there. Autumn Leaves tonicises constantly but never abandons its two flat home, which is why it feels varied yet unified."
+          "A key is established by its cadence, the ii V I motion that aims at its tonic. Wherever a lead sheet strings together a ii V I, it is planting a flag on that key, however briefly. The technical term for a brief lean into another key is tonicisation, as opposed to a full modulation that settles there. Most standards tonicise constantly while staying loyal to one home, which is why they feel varied yet unified.",
+          "Relative keys, a major and the minor a third below it, share a key signature and all seven notes; what distinguishes them is the centre of gravity. The audible signal of a shift to the relative minor is usually one accidental: the raised leading note inside the minor key's dominant chord. Train yourself to notice that note on any chart."
         ] },
       { h: "Roman numeral analysis",
         ps: [
-          "Analysts label chords with Roman numerals for their scale degree within the key: in B flat major, Cm7 is ii7, F7 is V7, B flat major 7 is I major 7, E flat major 7 is IV major 7. In G minor, Am7 flat 5 is ii half diminished, D7 is V7, G minor 6 is i6. The power of numerals is that they are transposable understanding: ii V I is the same idea in every key, which is why alto players and bass players reading different pitches in this app are studying identical harmony.",
-          "Do the exercise properly once: write the numeral under every bar of the form, marking which key each cadence belongs to. It takes ten minutes and permanently changes how you see lead sheets, because you will begin recognising the same numerals in every standard you ever learn."
-        ] },
-      { h: "The architecture of the form",
-        ps: [
-          "Zoom out and map where the cadences land across the 32 bars. The A sections pose a question in the major and answer it in the relative minor. The later sections rebalance that conversation, extending and combining the two cadences, and the form closes in G minor: the tune's melancholy is structural, not just atmospheric. Hearing this large scale design is what lets a soloist shape a chorus with a beginning, middle and end rather than 32 disconnected bars."
+          "Analysts label chords with Roman numerals for their scale degree within the key: in B flat major, Cm7 is ii7, F7 is V7, B flat major 7 is I major 7. In G minor, Am7 flat 5 is ii half diminished, D7 is V7, G minor 6 is i6. The power of numerals is that they are transposable understanding: ii V I is the same idea in every key, which is why alto players and bass players reading different pitches in this app are studying identical harmony.",
+          "Do the exercise properly once on your tune: write the numeral under every bar of the form, marking which key each cadence belongs to. It takes ten minutes and permanently changes how you see lead sheets, because you will begin recognising the same numerals in every standard you ever learn."
         ] },
       { h: "Improvising by key centre",
         ps: [
-          "Here is the practical payoff. Instead of changing scale every bar, improvise in paragraphs: one B flat major pool over the whole major cadence, then adjust for the minor cadence, giving special care to the D7 and its F sharp. Fewer decisions per bar means more attention available for melody, rhythm and story, and it is far closer to how experienced players actually think.",
-          "The refinement is knowing when to zoom back in. The key centre view covers most of the form; the D7 rewards chord level attention because it carries the one genuinely new note. Zoom out by default, zoom in at the hinges."
+          "Here is the practical payoff. Instead of changing scale every bar, improvise in paragraphs: one parent scale over each whole key area, adjusting only where the harmony genuinely changes colour. Fewer decisions per bar means more attention available for melody, rhythm and story, and it is far closer to how experienced players actually think.",
+          "The refinement is knowing when to zoom back in. The key centre view covers most of a form; the chords that carry a genuinely new note reward chord level attention. Zoom out by default, zoom in at the hinges."
         ] },
       { h: "Training the ear for keys",
         ps: [
-          "Sing the tonic note and hold it, silently or aloud, while the backing track moves through the changes: feel which chords agree with it and where it stops feeling like home, then switch to the new tonic. Listen to the recordings on the Listen tab and try to notice each arrival in the minor without looking at anything. When you can feel that shift in your body, you have stopped decoding harmony and started hearing it, and every tune you learn afterwards will come faster."
+          "Sing the tonic note and hold it, silently or aloud, while the backing track moves through the changes: feel which chords agree with it and where it stops feeling like home, then switch to the new tonic. Listen to the recordings on the Listen tab and try to notice each key shift without looking at anything. When you can feel that shift in your body, you have stopped decoding harmony and started hearing it, and every tune you learn afterwards will come faster."
         ] }
     ]
   },
@@ -292,7 +270,7 @@ window.LESSONS = {
       { h: "Level 6: rootless voicings, the modern mainstream sound",
         ps: [
           "The voicings labelled 3 5 7 9 and 7 9 3 5 are the two standard forms of the rootless voicing, associated with Bill Evans and Wynton Kelly and the default mainstream sound since the late 1950s. The root is omitted entirely, because the bass player owns it, and the freed finger plays the ninth.",
-          "The two forms exist for voice leading: as the harmony moves in fifths, alternating the 3 5 7 9 shape with the 7 9 3 5 shape lets the hand stay in one small region of the keyboard while every voice resolves by step. Work the ii V I cadences slowly, alternating forms, and feel how the changes happen under almost stationary fingers. Then listen for this exact sound behind the soloists on Somethin' Else and the Bill Evans track on the Listen tab."
+          "The two forms exist for voice leading: as the harmony moves in fifths, alternating the 3 5 7 9 shape with the 7 9 3 5 shape lets the hand stay in one small region of the keyboard while every voice resolves by step. Work the ii V I cadences slowly, alternating forms, and feel how the changes happen under almost stationary fingers. Then listen for this exact sound behind the soloists on the classic records on the Listen tab."
         ] },
       { h: "Level 8: five note voicings",
         ps: [
@@ -326,7 +304,7 @@ window.LESSONS = {
         ] },
       { h: "Level 1: roots, the irreducible job",
         ps: [
-          "Four crotchets a bar on the root looks like a beginner exercise and is anything but. It exposes the two things that cannot be faked: sound and time. Every note wants the same length, the same weight and the same placement against the beat, with a fraction of forward lean. Practise it until a listener could transcribe the chord changes of Autumn Leaves from your line alone, because they can: roots in time are the harmony."
+          "Four crotchets a bar on the root looks like a beginner exercise and is anything but. It exposes the two things that cannot be faked: sound and time. Every note wants the same length, the same weight and the same placement against the beat, with a fraction of forward lean. Practise it until a listener could transcribe the tune's chord changes from your line alone, because they can: roots in time are the harmony."
         ] },
       { h: "Levels 2 to 4: the two feel",
         ps: [
@@ -340,7 +318,7 @@ window.LESSONS = {
         ] },
       { h: "Level 8 and 9: the full language",
         ps: [
-          "The bebop walk mixes every device freely, guided by taste rather than rule: chord tones for strength, scale steps for song, chromatics for momentum. This is the line you hear under every classic Blue Note record, the sound of Paul Chambers with Miles Davis, Sam Jones on Somethin' Else, the very recording on your Melody and Solos tabs, and Ray Brown with Oscar Peterson, whose trio track is on the Listen tab.",
+          "The bebop walk mixes every device freely, guided by taste rather than rule: chord tones for strength, scale steps for song, chromatics for momentum. This is the line you hear under every classic Blue Note record: the sound of Paul Chambers with Miles Davis, Sam Jones with Cannonball Adderley, and Ray Brown with Oscar Peterson.",
           "Level 9 adds the performance layer: triplet fills at phrase ends, octave skips, dead note pickups. These are the bass equivalent of a drummer's fills, punctuation marks that lift the band at the turn of a section. The masters use them sparingly and almost always at structural moments, ends of four bar phrases, ends of sections, the turnaround into a new chorus."
         ] },
       { h: "Level 10: the bossa nova",
@@ -365,7 +343,7 @@ window.LESSONS = {
   /* ------------------------------------------------------------------ */
   listen: {
     title: "Listening: the primary source",
-    intro: "In jazz, recordings are the textbook. This lesson teaches active listening as a formal discipline: how to follow form, what to listen for in each chair of the band, how to compare versions, and how the fifteen recordings here map onto the history of the music.",
+    intro: "In jazz, recordings are the textbook. This lesson teaches active listening as a formal discipline: how to follow form, what to listen for in each chair of the band, and how to compare versions. The On panel above maps the recordings on this tune's list.",
     sections: [
       { h: "Listening is practice",
         ps: [
@@ -373,7 +351,7 @@ window.LESSONS = {
         ] },
       { h: "Active listening and form following",
         ps: [
-          "Passive hearing washes over you; active listening has a question in mind. The foundation skill is form following: keep your place in the 32 bar AABC cycle for an entire track, counting choruses, noting where the head ends, who solos in what order, whether anyone trades with the drummer, and how the performance closes. Do this once per recording before any other analysis. Musicians who can follow form never get lost on the bandstand, because they have done it hundreds of times in the armchair."
+          "Passive hearing washes over you; active listening has a question in mind. The foundation skill is form following: keep your place in the tune's form for an entire track, counting choruses, noting where the head ends, who solos in what order, whether anyone trades with the drummer, and how the performance closes. Do this once per recording before any other analysis. Musicians who can follow form never get lost on the bandstand, because they have done it hundreds of times in the armchair."
         ] },
       { h: "One element per pass",
         ps: [
@@ -381,12 +359,8 @@ window.LESSONS = {
         ] },
       { h: "Comparing versions of one tune",
         ps: [
-          "Fifteen versions of related repertoire is a controlled experiment: the song holds still while tempo, key, feel, instrumentation and era vary. Choose two recordings and compare deliberately: how does each treat the melody, the tempo, the intro and ending, the balance between arrangement and improvisation? Write your findings in the notes box under each recording. Verdicts like whose version breathes more, or which rhythm section you would rather play in, are the beginning of taste, and taste is a musical skill you are allowed to practise."
-        ] },
-      { h: "A map of the styles represented here",
-        ps: [
-          "These recordings sketch half a century of the music. The Cannonball Adderley track with Miles Davis is late 1950s hard bop, blues drenched and swinging. Bill Evans represents the impressionist trio tradition; Keith Jarrett its later flowering in the standards trio. Oscar Peterson and Barney Kessel carry the swing to bop virtuoso line; Wynton Kelly the hard bop rhythm section refined; McCoy Tyner the modal power of the Coltrane era; Stan Getz and Chet Baker the cool, lyrical wing; Joe Pass the solo guitar summit; Sarah Vaughan and Frank Sinatra the vocal art of phrasing a lyric; the McFerrin and Corea duet the music's playful, risk taking edge.",
-          "Listening across the set, notice lineage: how the language of one era becomes the foundation of the next, and how the same 32 bars carries all of it without strain. That durability is what makes a standard standard."
+          "A shelf of versions of one tune is a controlled experiment: the song holds still while tempo, key, feel, instrumentation and era vary. Choose two recordings and compare deliberately: how does each treat the melody, the tempo, the intro and ending, the balance between arrangement and improvisation? Write your findings in the notes box under each recording. Verdicts like whose version breathes more, or which rhythm section you would rather play in, are the beginning of taste, and taste is a musical skill you are allowed to practise.",
+          "Listening across a set of versions, notice lineage: how the language of one era becomes the foundation of the next, and how the same form carries all of it without strain. That durability is what makes a standard standard."
         ] },
       { h: "What to steal, and how",
         ps: [
@@ -397,6 +371,83 @@ window.LESSONS = {
         ps: [
           "Habits that compound: short daily sessions beat rare marathons; keep a listening journal, and the notes here are a fine start; follow the personnel, so that a rhythm section you love on one record leads you to the next; and periodically re-listen to a track you know well, because your improved ears will find things your old ears missed. The musicians you are studying did exactly this, with worse equipment and more devotion, for their whole lives. The recordings are the teachers who are always available."
         ] }
+    ]
+  }
+};
+
+/* ====================================================================
+   Per-tune lesson notes, shown first in each lesson as "On <tune>".
+   Keep these to the facts that are true of THIS tune only: its story,
+   its form, its keys, its recordings. One list of paragraphs per
+   subject; subjects with nothing to say can simply be left out.
+   ==================================================================== */
+window.LESSON_NOTES = {
+
+  "autumn-leaves": {
+    melody: [
+      "Autumn Leaves began in France in the 1940s as Les Feuilles mortes, with music by Joseph Kosma and a French lyric by the poet Jacques Prevert. Johnny Mercer later added the English lyric, and by the 1950s it had become one of the most recorded songs in jazz, often the first standard taught because its harmony is a nearly perfect textbook of tonal music.",
+      "The form is 32 bars, AABC: two identical 8 bar A sections, a B section, and a final C section. Every phrase begins before the barline with a three note pickup, called an anacrusis, so the melody teaches upbeat phrasing from its very first notes.",
+      "The A section is a sequence: one rising three note pickup into a long held note, repeated again and again, each repetition starting one scale step lower. Check the long notes against the chords and each one is the third of the chord it starts on, becoming the seventh of the next as the harmony moves: the melody is a decorated guide tone line, which is why it sounds inevitable."
+    ],
+    solos: [
+      "The solos on this tab were recorded in 1958 on the album Somethin' Else, with Cannonball Adderley on alto saxophone and Miles Davis on trumpet. They make a perfect study pair because they represent opposite ends of one spectrum: Cannonball is abundant, bluesy and virtuosic; Miles is spare, melodic and patient. Both are complete statements.",
+      "Autumn Leaves is almost nothing but ii V I cadences, so it is the ideal tune for collecting cadence vocabulary: extract whole ii V I lines from these choruses, not single-chord fragments."
+    ],
+    chords: [
+      "Autumn Leaves uses five chord qualities: minor seventh (Cm7), dominant seventh (F7), major seventh (B flat major 7 and E flat major 7), half diminished (Am7 flat 5) and minor sixth (Gm6). The whole 32 bars is two cadences alternating: Cm7, F7, B flat major 7 is ii V I in B flat major, and Am7 flat 5, D7, Gm6 is ii V i in G minor.",
+      "B flat major and G minor are relative keys sharing two flats, so the tune sits in one seven note world with a single crucial exception, the F sharp inside D7. The E flat major 7 is simply chord IV of B flat major, extending the major cadence one more fall of a fifth. Harmonic rhythm: mostly one chord per bar, relaxing to a two bar tonic at phrase ends and quickening near the end of the form."
+    ],
+    guidetones: [
+      "Read the two voice reference and the opening runs, in concert pitch: E flat with B flat, then E flat with A, then D with A, then D with G, and so on through the form. Eight bars of harmony are traversed with each voice moving only a few steps, and every ii V I in the tune executes the same seven to three handshake."
+    ],
+    chordscales: [
+      "The map in concert pitch: Cm7 takes C Dorian, F7 takes F Mixolydian, B flat major 7 takes B flat Ionian, E flat major 7 takes E flat Lydian (the raised fourth avoids its one clashing note), and Am7 flat 5 takes A Locrian. All five are the same seven notes, the B flat major scale: five chord symbols, one pool. What changes is the hierarchy inside it.",
+      "The pool genuinely changes only at D7 resolving to G minor. The classic choice is D Phrygian dominant, the fifth mode of G harmonic minor, whose F sharp and E flat give the cadence its dark pull; the modern option is the D altered scale. For the tonic G minor 6, G melodic minor or G Dorian supply the E natural it needs. On the half diminished chord, many players borrow a natural ninth from melodic minor because the plain Locrian ninth sits harshly; try both and let your ear vote."
+    ],
+    keycentres: [
+      "Autumn Leaves lives in two keys at once: B flat major and G minor, relative keys sharing the same two flat signature. The audible hinge is the F sharp inside D7; the moment you hear it, the music has turned its face towards G minor.",
+      "Mapped across the form: the A sections pose a question in the major and answer it in the relative minor; the later sections rebalance and extend that conversation, and the form closes in G minor. The tune's melancholy is structural, not just atmospheric. When improvising, one B flat major pool covers the major cadences; give the D7 and its F sharp chord level attention, because it carries the one genuinely new note."
+    ],
+    piano: [
+      "The rootless voicings of level 6 are exactly the sound behind the soloists on Somethin' Else, and all over the Bill Evans track on the Listen tab: Evans is one of the two pianists the rootless style is named for."
+    ],
+    bass: [
+      "The bassist on the play-along recording is Sam Jones, one of the great hard bop walkers: the Melody and Solos tabs let you read along while he works. Ray Brown, whose trio track with Oscar Peterson is on the Listen tab, is the model for the two feel levels."
+    ],
+    listen: [
+      "The fifteen versions here sketch half a century of the music. The Cannonball Adderley track with Miles Davis is late 1950s hard bop. Bill Evans represents the impressionist trio tradition; Keith Jarrett its later flowering. Oscar Peterson and Barney Kessel carry the swing to bop virtuoso line; Wynton Kelly the hard bop rhythm section refined; McCoy Tyner the modal power of the Coltrane era; Stan Getz and Chet Baker the cool, lyrical wing; Joe Pass the solo guitar summit; Sarah Vaughan and Frank Sinatra the vocal art of phrasing a lyric; the McFerrin and Corea duet the music's playful, risk taking edge."
+    ]
+  },
+
+  "work-song": {
+    melody: [
+      "Work Song was written by the cornettist Nat Adderley and recorded in 1960, and it became a signature number of the quintet he led with his brother Cannonball. The melody deliberately echoes the work songs sung by prison chain gangs, music made to survive brutal labour, and Oscar Brown Junior later added a lyric that tells that story straight.",
+      "The form is 16 bars of riff blues in F minor. The melody is one short, punchy phrase, hammered out and answered across the form, so the whole tune is a lesson in the call and response at the root of the blues. It asks for weight and attitude rather than polish: short notes very short, accents landing together, the silence between phrases treated as part of the tune."
+    ],
+    solos: [
+      "The solos on this tab are by the two Adderley brothers, from the Cannonball Adderley Quintet's recording of Nat's tune: Cannonball's alto overflowing with bebop line, Nat's cornet staying close to the blues, growling and singing. Same band, same blood, opposite answers to the same sixteen bars.",
+      "The form is only sixteen bars, so choruses come around quickly: count them as you listen, and notice how both brothers lean on the minor blues language, the flattened third and fifth, building each chorus from a single idea."
+    ],
+    chords: [
+      "Work Song is sixteen bars of F minor with one big splash of colour. Most of the form rocks between F minor and its minor ii V, G half diminished to C7. The surprise is the F7 to B flat 7 move late in the form, where the home chord turns into a dominant and pushes towards the fourth, straight out of the blues. Treat the F7 bar as the emotional lean of the whole form: its E flat is the note that announces the journey."
+    ],
+    guidetones: [
+      "With so few chords, the guide tone line here is short and very learnable, which makes Work Song the perfect tune to master the skill on. Follow the thirds and sevenths from G half diminished through C7 back to F minor and hear the line pull downhill towards home; when the F7 arrives, the E flat is the single note that turns the home chord into a dominant."
+    ],
+    chordscales: [
+      "The scales stay close to F minor: F Dorian covers the minor bars, C7 takes the darker dominant colours that resolve into minor, and the F blues scale works over almost everything, which is part of why this tune grooves so hard. Spend a session on just the blues scale, placing its bent notes deliberately instead of running it: colour you choose, not a pattern you fall into."
+    ],
+    keycentres: [
+      "Work Song lives in one key: F minor, with a brief lean towards B flat through the F7 bar. That makes it the ideal tune for the key centre skill, because there is only one centre to feel deeply. Improvise whole choruses in the parent scale, mark the F7 as the single moment the centre tilts, and aim a phrase at it. Sixteen bars, one home, one journey away."
+    ],
+    piano: [
+      "These are the same eight levels as every tune in the app, applied to Work Song's sixteen bars. With so few chords the voice leading is unusually easy to see, and the tune wants rhythmic comping: once the notes are secure, practise punching the voicings in short, percussive hits that answer the melody's riff."
+    ],
+    bass: [
+      "Work Song practically belongs to the bass: the riff itself is bass line material, and the Ray Brown All Stars version on the Listen tab is a bass led reading by one of the greatest bassists in jazz history. Compare the level 8 bebop walk with what Brown plays, and study his note length and time."
+    ],
+    listen: [
+      "The eight versions here show how far one sixteen bar riff can travel: the Adderley brothers' hard bop original and a second live reading to compare against it, the Count Basie Orchestra phrasing it as big band swing, Joe Pass carrying it alone on solo guitar, Nina Simone returning it to its chain gang source with Oscar Brown Junior's lyric, Ray Brown leading it from the bass, Sammy Davis Junior turning it into swinging showbusiness with Basie, and Wes Montgomery, who played on Nat Adderley's original 1960 album, phrasing it like a horn in octaves."
     ]
   }
 };

@@ -3,7 +3,7 @@
 #    quaver then a beamed pair, never a rest + three beamed quavers)
 #  - stems: notes on the middle line and above = down, below = up, UNLESS the
 #    note is beamed to a majority on the other side (then follow the majority).
-from music21 import converter, clef, stream, meter, beam, pitch, note as m21note
+from music21 import converter, clef, stream, meter, beam, pitch, harmony, note as m21note
 
 def middle_dia(part):
     cl = part.recurse().getElementsByClass(clef.Clef).first()
@@ -32,7 +32,16 @@ def rebeam_straight_quavers(s):
        already correct for that material."""
     for part in s.parts:
         for m in part.getElementsByClass(stream.Measure):
-            byoff = {round(float(e.offset), 3): e for e in m.notesAndRests}
+            # The half-bar grid below assumes 4/4. Other meters (3/4, 6/8,
+            # 6/4) keep the beaming the file came with, which is correct
+            # for that material; re-gridding it would cut compound beats.
+            ts = m.timeSignature or m.getContextByClass(meter.TimeSignature)
+            if ts is not None and ts.ratioString != "4/4":
+                continue
+            # Chord symbols live in notesAndRests too; they carry no time and
+            # must not shadow the real note at their offset or join beam runs.
+            byoff = {round(float(e.offset), 3): e for e in m.notesAndRests
+                     if not isinstance(e, harmony.Harmony)}
             for h in (0.0, 2.0):
                 slots = [byoff.get(round(h + 0.5 * k, 3)) for k in range(4)]
                 win = [byoff[o] for o in byoff if h - 1e-6 <= o < h + 2 - 1e-6]
@@ -66,7 +75,7 @@ def set_stems(s):
     for part in s.parts:
         mid = middle_dia(part)
         for m in part.getElementsByClass(stream.Measure):
-            seq = list(m.notes)
+            seq = [n for n in m.notes if not isinstance(n, harmony.Harmony)]
             i = 0
             while i < len(seq):
                 n = seq[i]

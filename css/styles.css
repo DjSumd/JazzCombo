@@ -312,6 +312,13 @@ main { flex: 1; padding-block: var(--s-4); padding-bottom: calc(var(--bar-h) + v
   font-size: 0.95rem;
   margin: var(--s-3) 0 var(--s-1);
 }
+.lesson-tune {
+  border-left: 3px solid var(--oxblood, #6b1f2a);
+  padding: var(--s-1) var(--s-2);
+  margin: var(--s-1) 0 var(--s-2);
+  background: rgba(255, 255, 255, 0.03);
+}
+.lesson-tune h4 { margin-top: 0; }
 .lesson-body p {
   color: var(--ink-dim);
   font-size: 0.9rem;

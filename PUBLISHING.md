@@ -11,8 +11,15 @@ and it works offline after the first visit (except audio).
 ## Publishing changes
 
 Any time anything changes (a new tune, edited words), double-click
-`tools\Publish.bat`. It commits and pushes; the site updates in about
-a minute. The repository is github.com/DjSumd/JazzCombo.
+`tools\Publish.bat`. It checks the site first (a typo or a missing file
+blocks publishing instead of blanking the live site), bumps the cache
+version so students get the fresh files, pushes, and then watches the
+live site until the update is actually being served. After adding a
+tune, `tools\Finish Tune.bat` does the audio upload and the publish in
+one go. The repository is github.com/DjSumd/JazzCombo.
+
+The full how-to for everything is MANUAL.html in this folder
+(double-click it).
 
 ## Audio
 

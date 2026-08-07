@@ -1,15 +1,11 @@
 @echo off
-setlocal enabledelayedexpansion
-rem Upload every file in audio\ to the class audio server (Cloudflare R2).
-rem Safe to re-run: existing files are simply overwritten.
+setlocal
+rem Upload new or changed audio to the class audio server (Cloudflare R2).
+rem Files already uploaded are skipped, and every upload is checked, so
+rem "Done" really means done.
 cd /d "%~dp0.."
 set "PATH=%PATH%;C:\Program Files\nodejs"
 echo.
-echo  Uploading audio to the class server...
-for %%F in (audio\*.*) do (
-  echo   %%~nxF
-  call npx wrangler r2 object put "combo2-audio/%%~nxF" --file="%%F" --remote >nul
-)
+python "tools\upload_audio.py"
 echo.
-echo  Done. Remember to Publish if you also changed the app.
 pause

@@ -4,7 +4,7 @@
 
 window.Scores = (function () {
   var loading = {}; /* path -> array of pending callbacks, to avoid double loads */
-  var SCORE_V = "12"; /* bump when score files are regenerated, to bust caches */
+  var SCORE_V = "13"; /* bump when score files are regenerated, to bust caches */
 
   function scorePath(tuneId, scoreId) {
     return "js/scores/" + tuneId + "/" + scoreId + ".js";
@@ -45,8 +45,19 @@ window.Scores = (function () {
      need the wider fallbacks. The widest is a last resort so 4 bars still hold. */
   var WIDTHS = [760, 1500, 2200];
 
-  /* True if the first measure is a pickup (anacrusis), so its system has 5
-     bars (pickup + 4) rather than 4. */
+  /* The tune kit ships the pickup verdict with each score (SCORES_META),
+     derived from the break layout baked into the file itself. Trust it when
+     present: re-deriving it here from the XML disagreed with the baked
+     layout for some files, which made the 4-bar check unwinnable and the
+     score render at the widest last-resort width (tiny on phones). */
+  function shippedAnac(tuneId, scoreId) {
+    var m = window.SCORES_META && window.SCORES_META[tuneId] &&
+            window.SCORES_META[tuneId][scoreId];
+    return (m && typeof m.anac === "boolean") ? m.anac : null;
+  }
+
+  /* Fallback for scores without a shipped verdict: true if the first
+     measure is a pickup (anacrusis), so its system has 5 bars, not 4. */
   function hasAnacrusis(xml) {
     try {
       var doc = new DOMParser().parseFromString(xml, "application/xml");
@@ -182,7 +193,8 @@ window.Scores = (function () {
     load(tuneId, scoreId, function (err, xml) {
       if (err) { onState && onState("error", err.message); return; }
 
-      var anac = hasAnacrusis(xml);
+      var sa = shippedAnac(tuneId, scoreId);
+      var anac = (sa === null) ? hasAnacrusis(xml) : sa;
       var canvas = document.createElement("div");
       container.appendChild(canvas);
 

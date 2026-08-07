@@ -1,22 +1,11 @@
 @echo off
 setlocal
 rem Publish the latest changes to the web (GitHub Pages).
+rem Runs the safety checks first and refuses to publish a broken site,
+rem then watches the live site until the update is actually being served.
 cd /d "%~dp0.."
-git remote get-url origin >nul 2>&1
-if errorlevel 1 (
-  echo.
-  echo  Publishing is not connected yet. Do the one-time setup in
-  echo  PUBLISHING.md ^(create the GitHub repository and connect it^),
-  echo  then this button publishes with one double-click.
-  echo.
-  pause
-  goto :eof
-)
+set "PATH=%PATH%;C:\Program Files\nodejs"
 echo.
-echo  Publishing to the web...
-git add -A
-git commit -m "Update %date% %time%"
-git push
+python "tools\publish.py"
 echo.
-echo  Done. The site updates in about a minute.
 pause
