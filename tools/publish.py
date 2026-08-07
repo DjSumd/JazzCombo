@@ -37,31 +37,37 @@ def main():
         return 1
     print("  Checks passed.")
 
-    # Nothing to do?
+    # Anything to do? Uncommitted edits, or a commit stranded by an earlier
+    # failed push (in which case skip straight to pushing it).
     status = git("status", "--porcelain").stdout.strip()
-    if not status:
+    ahead = git("rev-list", "--count", "@{u}..HEAD").stdout.strip()
+    ahead = int(ahead) if ahead.isdigit() else 0
+    if not status and not ahead:
         print("No changes to publish; the live site already matches this folder.")
         return 0
 
-    # Cache-bust so students' browsers fetch the fresh files.
-    index_path = os.path.join(ROOT, "index.html")
-    with open(index_path, encoding="utf-8") as f:
-        index_src = f.read()
-    m = re.search(r"\?v=(\d+)", index_src)
     new_v = None
-    if m:
-        old = int(m.group(1))
-        new_v = old + 1
-        with open(index_path, "w", encoding="utf-8") as f:
-            f.write(index_src.replace("?v=%d" % old, "?v=%d" % new_v))
-        print("  Cache version bumped to v=%d." % new_v)
+    if status:
+        # Cache-bust so students' browsers fetch the fresh files.
+        index_path = os.path.join(ROOT, "index.html")
+        with open(index_path, encoding="utf-8") as f:
+            index_src = f.read()
+        m = re.search(r"\?v=(\d+)", index_src)
+        if m:
+            old = int(m.group(1))
+            new_v = old + 1
+            with open(index_path, "w", encoding="utf-8") as f:
+                f.write(index_src.replace("?v=%d" % old, "?v=%d" % new_v))
+            print("  Cache version bumped to v=%d." % new_v)
 
-    print("Publishing to the web...")
-    git("add", "-A")
-    c = git("commit", "-m", "Update " + time.strftime("%Y-%m-%d %H:%M"))
-    if c.returncode != 0 and "nothing to commit" not in (c.stdout + c.stderr):
-        print("Could not save the change locally:\n" + (c.stderr or c.stdout))
-        return 1
+        print("Publishing to the web...")
+        git("add", "-A")
+        c = git("commit", "-m", "Update " + time.strftime("%Y-%m-%d %H:%M"))
+        if c.returncode != 0 and "nothing to commit" not in (c.stdout + c.stderr):
+            print("Could not save the change locally:\n" + (c.stderr or c.stdout))
+            return 1
+    else:
+        print("Pushing an update that was saved earlier but not yet published...")
     p = git("push")
     if p.returncode != 0:
         print("\nPUSH FAILED: the site was NOT updated. This is usually the internet")

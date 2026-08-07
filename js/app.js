@@ -80,6 +80,9 @@
           au.dataset.triedRemote = "1";
           au.src = remote;
           au.load();
+          /* The student pressed play to get here; resume so the first
+             press works instead of silently resetting the player. */
+          au.play().catch(function () {});
           return;
         }
       }
@@ -221,12 +224,14 @@
 
     var items = window.TUNES.map(function (t) {
       var worked = window.Store.isWorked(t.id) ? '<span class="worked-flag">Worked on</span>' : "";
+      var metaBits = [t.key, t.feel, t.tempo ? t.tempo + " bpm" : ""]
+        .filter(Boolean).map(esc).join(" &middot; ");
       return (
         '<li><a class="tune-card" href="#/tune/' + esc(t.id) + '">' +
           '<span class="play-dot">' + PLAY_ICON + "</span>" +
           '<span class="tune-meta-wrap">' +
             '<span class="title">' + esc(t.title) + "</span>" +
-            '<span class="meta">' + esc(t.key) + " &middot; " + esc(t.feel) + " &middot; " + esc(t.tempo) + " bpm</span>" +
+            (metaBits ? '<span class="meta">' + metaBits + "</span>" : "") +
             worked +
           "</span>" +
         "</a></li>"
@@ -308,7 +313,12 @@
       '<a class="back-link" href="#/">&larr; Setlist</a>' +
       '<section class="hero">' +
         "<h1>" + esc(t.title) + "</h1>" +
-        '<div class="stats">' + stat("Key", t.key) + stat("Tempo", t.tempo + " bpm") + stat("Feel", t.feel) + stat("Form", t.form) + "</div>" +
+        '<div class="stats">' +
+          (t.key ? stat("Key", t.key) : "") +
+          (t.tempo ? stat("Tempo", t.tempo + " bpm") : "") +
+          (t.feel ? stat("Feel", t.feel) : "") +
+          (t.form ? stat("Form", t.form) : "") +
+        "</div>" +
         (t.shed ? '<div class="shed"><span class="tag">Shed</span><p>' + esc(t.shed) + "</p></div>" : "") +
       "</section>" +
       '<div class="inst-bar">' +

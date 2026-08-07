@@ -19,12 +19,13 @@ AUDIO_EXTS = {".mp3", ".m4a", ".ogg", ".wav"}
 
 
 def find_npx():
+    import shutil as _sh
     cands = [os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "nodejs", "npx.cmd"),
              r"C:\Program Files\nodejs\npx.cmd"]
     for c in cands:
         if os.path.exists(c):
             return c
-    return "npx"  # hope it is on PATH
+    return _sh.which("npx.cmd") or _sh.which("npx")
 
 
 def load_manifest():
@@ -46,6 +47,10 @@ def main():
         print("No audio folder found; nothing to upload.")
         return 0
     npx = find_npx()
+    if not npx:
+        print("!! PROBLEM: Node.js was not found on this machine, so nothing could")
+        print("!! be uploaded. Install it from nodejs.org and run this again.")
+        return 1
     manifest = load_manifest()
 
     files = [n for n in sorted(os.listdir(AUDIO))
@@ -67,10 +72,15 @@ def main():
     for i, (n, p, st) in enumerate(todo, 1):
         mb = st.st_size / 1e6
         print("  [%d/%d] %s (%.1f MB)..." % (i, len(todo), n, mb), flush=True)
-        r = subprocess.run(
-            [npx, "wrangler", "r2", "object", "put", "%s/%s" % (BUCKET, n),
-             "--file=%s" % p, "--remote"],
-            cwd=ROOT, capture_output=True, text=True)
+        try:
+            r = subprocess.run(
+                [npx, "wrangler", "r2", "object", "put", "%s/%s" % (BUCKET, n),
+                 "--file=%s" % p, "--remote"],
+                cwd=ROOT, capture_output=True, text=True)
+        except OSError as e:
+            failures.append((n, "could not start the uploader: %s" % e))
+            print("      FAILED")
+            continue
         if r.returncode == 0:
             manifest[n] = {"size": st.st_size, "mtime": int(st.st_mtime),
                            "uploaded": time.strftime("%Y-%m-%d %H:%M")}

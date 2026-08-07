@@ -22,7 +22,8 @@ def find_node():
     for c in cands:
         if os.path.exists(c):
             return c
-    return None
+    import shutil
+    return shutil.which("node")
 
 
 def js_files():
@@ -45,8 +46,11 @@ def run_checks():
     node = find_node()
 
     # 1. Syntax: one bad quote in a content file blanks the whole app.
+    # Without node NONE of the meaningful checks can run, so that blocks
+    # publishing rather than silently passing an unchecked site.
     if node is None:
-        warnings.append("Node.js was not found, so the syntax check was skipped.")
+        errors.append("Node.js was not found on this machine, so the site could not "
+                      "be checked at all. Install Node.js (nodejs.org) and try again.")
     else:
         for p in js_files():
             r = subprocess.run([node, "--check", p], capture_output=True, text=True)
@@ -72,7 +76,7 @@ def run_checks():
                     with open(os.path.join(wdir, n), encoding="utf-8") as f:
                         harness.append(f.read())
         harness.append('console.log(JSON.stringify({tunes: window.TUNES || [],'
-                       ' words: Object.keys(window.WORDS || {})}));')
+                       ' words: window.WORDS || {}}));')
         tf = tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8")
         tf.write("\n".join(harness))
         tf.close()
@@ -84,11 +88,30 @@ def run_checks():
             else:
                 loaded = json.loads(r.stdout)
                 tunes = loaded["tunes"]
+                words = loaded["words"]
                 for t in tunes:
-                    if t["id"] not in loaded["words"]:
+                    w = words.get(t["id"])
+                    if w is None:
                         warnings.append('Tune "%s" has no words file (js/words/%s.js); '
                                         "its guidance and sigs will be empty."
                                         % (t.get("title", t["id"]), t["id"]))
+                        continue
+                    # Words keyed to things that no longer exist would just
+                    # silently not show; say so instead.
+                    files = {li["file"] for li in t.get("listening") or []}
+                    for k in sorted(set(w.get("sigs") or {}) - files):
+                        warnings.append('js/words/%s.js has a sig for "%s" but the tune '
+                                        "has no such recording (the audio name may have "
+                                        "changed); that paragraph will not show."
+                                        % (t["id"], k))
+                    s = t.get("scores") or {}
+                    gnames = {"melody", "solos", "piano", "listen"}
+                    gnames |= {st["type"] for st in s.get("study") or []}
+                    gnames |= {m.get("guidance") for m in s.get("melody") or [] if m.get("guidance")}
+                    for k in sorted(set(w.get("guidance") or {}) - gnames):
+                        warnings.append('js/words/%s.js has a guidance paragraph "%s" '
+                                        "that nothing in the tune refers to; it will "
+                                        "not show." % (t["id"], k))
         finally:
             os.unlink(tf.name)
 

@@ -11,16 +11,16 @@ if "%~1"=="" (
   set "SRC=%~1"
 )
 python "tools\add_tune.py" "%SRC:"=%"
-if not errorlevel 1 (
-  set /p SLUG=<"tools\.last-tune"
-  echo.
-  echo  Opening the words file so you can fill in the EDIT ME text,
-  echo  and the app so you can check every tab...
-  start notepad "js\words\%SLUG%.js"
-  start "" "index.html"
-  echo.
-  echo  When the words are written and the tabs look right, double-click
-  echo  "Finish Tune.bat" to upload the audio and publish the site.
-)
+if errorlevel 1 goto :done
+set /p SLUG=<"tools\.last-tune"
+echo.
+echo  Opening the words file so you can fill in the EDIT ME text,
+echo  and the app so you can check every tab...
+start notepad "js\words\%SLUG%.js"
+start "" "index.html"
+echo.
+echo  When the words are written and the tabs look right, double-click
+echo  "Finish Tune.bat" to upload the audio and publish the site.
+:done
 echo.
 pause
